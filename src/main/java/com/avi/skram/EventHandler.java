@@ -284,6 +284,13 @@ public class EventHandler {
         event.setResult(MobEffectEvent.Applicable.Result.DO_NOT_APPLY);
       }
     }
+
+    if (event.getEffectInstance().getEffect() == MobEffects.SLOWNESS) {
+      PerkFreedomOfMovement perk = player.getData(Perks.FREEDOM_OF_MOVEMENT);
+      if (perk.isFullyEnabled()) {
+        event.setResult(MobEffectEvent.Applicable.Result.DO_NOT_APPLY);
+      }
+    }
   }
 
   @SubscribeEvent
@@ -416,6 +423,7 @@ public class EventHandler {
 
   @SubscribeEvent
   public static void ON_TICK(PlayerTickEvent.Pre event) {
+    PerkFreedomOfMovement.breakCobwebs(event);
     PerkPhotosynthesis.healInSunlight(event);
     PerkTrawler.murderFishies(event);
   }

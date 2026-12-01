@@ -16,7 +16,6 @@ Maybe board:
 * Farming gives XP?
 * Silk Road: Athletics/Sailing/Mercantile -- some kind of trade between villages quest thing?
 * Tempered Edge: Smithing -- Weapons you craft have +1 damage?
-* Freedom of Movement: Athletics - Break spiderwebs if you are entangled in them + immunity to slowness.
 
 
 Version 1.0.6
@@ -28,8 +27,7 @@ Version 1.0.6
 * Small buff to casting time for a few more spells.
 * Flying Dutchman now grants acrobatics xp when you jump.
 * Added larger bundles! Mega Bundles, Giga Bundles, and Looting Bags. Each holds twice as many items as the previous tier, and can be crafted with a 3x3 grid of the previous tier of bundle.
-
-
+* Added a new perk!
 
 
 Version 1.0.5

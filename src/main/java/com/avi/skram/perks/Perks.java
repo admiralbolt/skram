@@ -37,6 +37,7 @@ public class Perks {
   public static Supplier<AttachmentType<PerkDefuser>> DEFUSER;
   public static Supplier<AttachmentType<PerkEggSnatcher>> EGG_SNATCHER;
   public static Supplier<AttachmentType<PerkExpertEnchanter>> EXPERT_ENCHANTER;
+  public static Supplier<AttachmentType<PerkFreedomOfMovement>> FREEDOM_OF_MOVEMENT;
   public static Supplier<AttachmentType<PerkFlyingDutchman>> FLYING_DUTCHMAN;
   public static Supplier<AttachmentType<PerkGemini>> GEMINI;
   public static Supplier<AttachmentType<PerkGenealogy>> GENEALOGY;
@@ -183,6 +184,16 @@ public class Perks {
     PERKS_BY_NAME.put(PerkExpertEnchanter.NAME, EXPERT_ENCHANTER);
     PERK_RESEARCH_COST_BY_NAME.put(PerkExpertEnchanter.NAME, PerkExpertEnchanter::getResearchCost);
     PerkExpertEnchanter.REQUIRED_SKILLS.keySet().forEach((skillName) -> SKILLS_TO_PERKS.get(skillName).add(EXPERT_ENCHANTER));
+
+    FREEDOM_OF_MOVEMENT = Skram.ATTACHMENT_TYPES.register(
+      PerkFreedomOfMovement.NAME, () -> AttachmentType.serializable(() -> new PerkFreedomOfMovement())
+        .sync(new PerkSyncHandler<>(PerkFreedomOfMovement.STREAM_CODEC))
+        .copyOnDeath()
+        .build()
+    );
+    PERKS_BY_NAME.put(PerkFreedomOfMovement.NAME, FREEDOM_OF_MOVEMENT);
+    PERK_RESEARCH_COST_BY_NAME.put(PerkFreedomOfMovement.NAME, PerkFreedomOfMovement::getResearchCost);
+    PerkFreedomOfMovement.REQUIRED_SKILLS.keySet().forEach((skillName) -> SKILLS_TO_PERKS.get(skillName).add(FREEDOM_OF_MOVEMENT));
 
     FLYING_DUTCHMAN = Skram.ATTACHMENT_TYPES.register(
       PerkFlyingDutchman.NAME, () -> AttachmentType.serializable(() -> new PerkFlyingDutchman())
