@@ -13,6 +13,7 @@ TODO
 Maybe board:
 
 * Tailwind: Spell that increases boating speed.
+* Farming gives XP?
 * Silk Road: Athletics/Sailing/Mercantile -- some kind of trade between villages quest thing?
 * Tempered Edge: Smithing -- Weapons you craft have +1 damage?
 * Freedom of Movement: Athletics - Break spiderwebs if you are entangled in them + immunity to slowness.
@@ -23,6 +24,8 @@ Version 1.0.6
 * Fixed a bug where fortune was giving 1 more multiple than intended.
 * Fixed a bug where shift-clicking food in the inventory infinitely re-applied cooking overrides.
 * Added a new ability to brewing that improves the duration of your potions! For instant health / damage this affects the amplifier instead.
+* Small buff to casting time for a few more spells.
+
 
 
 Version 1.0.5
