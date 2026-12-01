@@ -27,6 +27,8 @@ Version 1.0.6
 * Added a new ability to brewing that improves the duration of your potions! For instant health / damage this affects the amplifier instead.
 * Small buff to casting time for a few more spells.
 * Flying Dutchman now grants acrobatics xp when you jump.
+* Added larger bundles! Mega Bundles, Giga Bundles, and Looting Bags. Each holds twice as many items as the previous tier, and can be crafted with a 3x3 grid of the previous tier of bundle.
+
 
 
 
