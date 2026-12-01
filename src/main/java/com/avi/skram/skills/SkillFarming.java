@@ -5,6 +5,7 @@ import com.avi.skram.blocks.PlayerOwnedBlocks;
 import com.avi.skram.blocks.PlayerOwnedData;
 import com.avi.skram.utils.MathUtils;
 import io.netty.buffer.ByteBuf;
+import io.netty.buffer.Unpooled;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.server.level.ServerLevel;
@@ -13,6 +14,7 @@ import net.minecraft.tags.ItemTags;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkAccess;
@@ -114,7 +116,7 @@ public class SkillFarming extends Skill {
     return (block instanceof CropBlock || block instanceof NetherWartBlock || block instanceof PitcherCropBlock || block instanceof TorchflowerCropBlock || block instanceof CocoaBlock);
   }
 
-  public static boolean isPlantFullyGrown(BlockState state) {
+  public static boolean isPlantFullyGrown(ServerLevel level, BlockState state, BlockPos pos) {
     Block block = state.getBlock();
 
     // Check for the AGE property on applicable types.
@@ -124,6 +126,13 @@ public class SkillFarming extends Skill {
     if (block instanceof PitcherCropBlock) return state.getValue(PitcherCropBlock.AGE) == PitcherCropBlock.MAX_AGE;
     if (block instanceof TorchflowerCropBlock) return state.getValue(TorchflowerCropBlock.AGE) == TorchflowerCropBlock.MAX_AGE;
     if (block instanceof CocoaBlock) return state.getValue(CocoaBlock.AGE) == CocoaBlock.MAX_AGE;
+
+    if (block instanceof SugarCaneBlock || block instanceof BambooStalkBlock) {
+      ChunkAccess chunk = level.getChunk(pos);
+      PlayerOwnedBlocks pob = chunk.getData(BlockData.PLAYER_OWNED);
+      PlayerOwnedData data = pob.playerOwnedBlocks.get(pos);
+      return data.naturalTallPlant;
+    }
 
     return false;
   }
@@ -203,7 +212,12 @@ public class SkillFarming extends Skill {
     PlayerOwnedData playerData = pob.playerOwnedBlocks.get(below);
     if (playerData == null) return;
 
-    pob.playerOwnedBlocks.put(newBlock, playerData);
+    // Make a copy just to be safe, and set naturalTallPlant = true.
+    ByteBuf buf = Unpooled.buffer();
+    playerData.encode(buf);
+    PlayerOwnedData newData = new PlayerOwnedData(buf);
+    newData.naturalTallPlant = true;
+    pob.playerOwnedBlocks.put(newBlock, newData);
     chunk.markUnsaved();
   }
 

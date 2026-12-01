@@ -24,6 +24,8 @@ public class PlayerOwnedData implements ValueIOSerializable {
   public float smithingSpeed = 0;
   public float brewingSpeed = 0;
   public float explosionPower = 0;
+  // This is a funny case for tall plants.
+  public boolean naturalTallPlant = false;
 
   public PlayerOwnedData() {
 
@@ -36,6 +38,7 @@ public class PlayerOwnedData implements ValueIOSerializable {
     this.smithingSpeed = buffer.readFloat();
     this.brewingSpeed = buffer.readFloat();
     this.explosionPower = buffer.readFloat();
+    this.naturalTallPlant = buffer.readBoolean();
   }
 
   public void encode(ByteBuf buffer) {
@@ -47,6 +50,7 @@ public class PlayerOwnedData implements ValueIOSerializable {
     buffer.writeFloat(this.smithingSpeed);
     buffer.writeFloat(this.brewingSpeed);
     buffer.writeFloat(this.explosionPower);
+    buffer.writeBoolean(this.naturalTallPlant);
   }
 
   @Override
@@ -59,6 +63,7 @@ public class PlayerOwnedData implements ValueIOSerializable {
     output.putFloat("smithingSpeed", this.smithingSpeed);
     output.putFloat("brewingSpeed", this.brewingSpeed);
     output.putFloat("explosionPower", this.explosionPower);
+    output.putBoolean("naturalTallPlant", this.naturalTallPlant);
   }
 
   @Override
@@ -69,6 +74,7 @@ public class PlayerOwnedData implements ValueIOSerializable {
     this.smithingSpeed = input.getFloatOr("smithingSpeed", 0);
     this.brewingSpeed = input.getFloatOr("brewingSpeed", 0);
     this.explosionPower = input.getFloatOr("explosionPower", 0);
+    this.naturalTallPlant = input.getBooleanOr("naturalTallPlant", false);
   }
 
   public Player getOwner(ServerLevel level) {

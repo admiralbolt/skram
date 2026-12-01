@@ -14,6 +14,7 @@ import com.avi.skram.network.*;
 import com.avi.skram.perks.*;
 import com.avi.skram.skills.*;
 import com.avi.skram.utils.ReflectionUtils;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityTypes;
@@ -96,8 +97,11 @@ public class EventHandler {
       SkillWoodcutting.gainXp(event);
       // Trigger the break block criteria!
       Skram.BREAK_BLOCK_TRIGGER.get().trigger((ServerPlayer) event.getPlayer(), event.getState());
-    } else if (SkillFarming.isPlantFullyGrown(event.getState())) {
+    } else if (SkillFarming.isPlantFullyGrown((ServerLevel) event.getPlayer().level(), event.getState(), event.getPos())) {
+      // We include some extras in here to handle all the cross skill xp sources.
+      SkillBotany.gainXp(event);
       SkillFarming.gainXp(event);
+      SkillWoodcutting.gainXp(event);
       // Trigger the break block criteria!
       Skram.BREAK_BLOCK_TRIGGER.get().trigger((ServerPlayer) event.getPlayer(), event.getState());
     }
@@ -116,7 +120,7 @@ public class EventHandler {
 
     if (SkillFarming.isGrowablePlant(event.getState())) {
       // If it's a growable plant, it _must_ be fully grown.
-      if (SkillFarming.isPlantFullyGrown(event.getState())) {
+      if (SkillFarming.isPlantFullyGrown(event.getLevel(), event.getState(), event.getPos())) {
         SkillFarming.applyFortune(event);
       }
     } else if (!pob.playerOwnedBlocks.containsKey(event.getPos())) {

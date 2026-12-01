@@ -66,7 +66,7 @@ public class PerkChainReaction extends Perk {
 
     PerkChainReaction chainReaction = owner.getData(Perks.CHAIN_REACTION);
     if (!chainReaction.isFullyEnabled()) return;
-    if (SkillFarming.isPlantFullyGrown(state)) return;
+    if (SkillFarming.isPlantFullyGrown(level, state, pos)) return;
     if (Math.random() > 0.6) return;
 
     try {
