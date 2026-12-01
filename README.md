@@ -25,6 +25,7 @@ Version 1.0.6
 * Fixed a bug where shift-clicking food in the inventory infinitely re-applied cooking overrides.
 * Added a new ability to brewing that improves the duration of your potions! For instant health / damage this affects the amplifier instead.
 * Small buff to casting time for a few more spells.
+* Flying Dutchman now grants acrobatics xp when you jump.
 
 
 

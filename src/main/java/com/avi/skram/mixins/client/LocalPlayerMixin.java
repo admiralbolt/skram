@@ -4,6 +4,8 @@ import com.avi.skram.Skram;
 import com.avi.skram.perks.PerkFlyingDutchman;
 import com.avi.skram.perks.PerkSwiftStrafer;
 import com.avi.skram.perks.Perks;
+import com.avi.skram.skills.SkillAcrobatics;
+import com.avi.skram.skills.Skills;
 import com.avi.skram.utils.ReflectionUtils;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.world.entity.Entity;
@@ -49,9 +51,9 @@ public class LocalPlayerMixin {
 
     Vec3 baseDelta = boat.getDeltaMovement();
     boat.setDeltaMovement(baseDelta.x, player.getAttributeValue(Attributes.JUMP_STRENGTH) * 0.8, baseDelta.z);
-    // TODO: Delete this.
-    // I'm actually not sure if this is necessary at all? Going to keep it around just in case come network testing.
-    // ClientPacketDistributor.sendToServer(new BoatJumpPacket(player.getId()));
+
+    SkillAcrobatics acrobatics = player.getData(Skills.ACROBATICS);
+    acrobatics.addXp(player, 75, true);
   }
 
   @Inject(
