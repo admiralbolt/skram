@@ -86,6 +86,8 @@ public class SkillBotany extends Skill {
         drops.add(new ItemEntity(drop.level(), drop.getX(), drop.getY(), drop.getZ(), dupItem));
       }
     }
+
+    event.setDroppedExperience(event.getDroppedExperience() * fortuneAmount);
   }
 
   @Override

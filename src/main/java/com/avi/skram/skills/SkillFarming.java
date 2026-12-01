@@ -168,6 +168,8 @@ public class SkillFarming extends Skill {
         drops.add(new ItemEntity(drop.level(), drop.getX(), drop.getY(), drop.getZ(), dupItem));
       }
     }
+
+    event.setDroppedExperience(event.getDroppedExperience() * fortuneAmount);
   }
 
   public static void handleCropGrowth(CropGrowEvent.Pre event) {

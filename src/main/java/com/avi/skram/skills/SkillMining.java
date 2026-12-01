@@ -136,6 +136,8 @@ public class SkillMining extends Skill {
         drops.add(new ItemEntity(drop.level(), drop.getX(), drop.getY(), drop.getZ(), dupItem));
       }
     }
+
+    event.setDroppedExperience(event.getDroppedExperience() * fortuneAmount);
   }
 
   public static void handleLeftClick(PlayerInteractEvent.LeftClickBlock event) {

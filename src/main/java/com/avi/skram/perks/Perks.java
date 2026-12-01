@@ -49,12 +49,14 @@ public class Perks {
   public static Supplier<AttachmentType<PerkJuggernaut>> JUGGERNAUT;
   public static Supplier<AttachmentType<PerkLuckyDog>> LUCKY_DOG;
   public static Supplier<AttachmentType<PerkMasterBlacksmith>> MASTER_BLACKSMITH;
+  public static Supplier<AttachmentType<PerkOvergrowth>> OVERGROWTH;
   public static Supplier<AttachmentType<PerkPhotosynthesis>> PHOTOSYNTHESIS;
   public static Supplier<AttachmentType<PerkPirateering>> PIRATEERING;
   public static Supplier<AttachmentType<PerkPreciseSmasher>> PRECISE_SMASHER;
   public static Supplier<AttachmentType<PerkPugilist>> PUGILIST;
   public static Supplier<AttachmentType<PerkSlayer>> SLAYER;
   public static Supplier<AttachmentType<PerkSniper>> SNIPER;
+  public static Supplier<AttachmentType<PerkSoftLanding>> SOFT_LANDING;
   public static Supplier<AttachmentType<PerkSpaceJump>> SPACE_JUMP;
   public static Supplier<AttachmentType<PerkSpeedEater>> SPEED_EATER;
   public static Supplier<AttachmentType<PerkSpinSlash>> SPIN_SLASH;
@@ -306,6 +308,16 @@ public class Perks {
     PERK_RESEARCH_COST_BY_NAME.put(PerkMasterBlacksmith.NAME, PerkMasterBlacksmith::getResearchCost);
     PerkMasterBlacksmith.REQUIRED_SKILLS.keySet().forEach((skillName) -> SKILLS_TO_PERKS.get(skillName).add(MASTER_BLACKSMITH));
 
+    OVERGROWTH = Skram.ATTACHMENT_TYPES.register(
+      PerkOvergrowth.NAME, () -> AttachmentType.serializable(() -> new PerkOvergrowth())
+        .sync(new PerkSyncHandler<>(PerkOvergrowth.STREAM_CODEC))
+        .copyOnDeath()
+        .build()
+    );
+    PERKS_BY_NAME.put(PerkOvergrowth.NAME, OVERGROWTH);
+    PERK_RESEARCH_COST_BY_NAME.put(PerkOvergrowth.NAME, PerkOvergrowth::getResearchCost);
+    PerkOvergrowth.REQUIRED_SKILLS.keySet().forEach((skillName) -> SKILLS_TO_PERKS.get(skillName).add(OVERGROWTH));
+
     PHOTOSYNTHESIS = Skram.ATTACHMENT_TYPES.register(
       PerkPhotosynthesis.NAME, () -> AttachmentType.serializable(() -> new PerkPhotosynthesis())
         .sync(new PerkSyncHandler<>(PerkPhotosynthesis.STREAM_CODEC))
@@ -355,6 +367,15 @@ public class Perks {
     PERKS_BY_NAME.put(PerkSlayer.NAME, SLAYER);
     PERK_RESEARCH_COST_BY_NAME.put(PerkSlayer.NAME, PerkSlayer::getResearchCost);
     PerkSlayer.REQUIRED_SKILLS.keySet().forEach((skillName) -> SKILLS_TO_PERKS.get(skillName).add(SLAYER));
+
+    SOFT_LANDING = Skram.ATTACHMENT_TYPES.register(
+      PerkSoftLanding.NAME, () -> AttachmentType.serializable(() -> new PerkSoftLanding())
+        .sync(new PerkSyncHandler<>(PerkSoftLanding.STREAM_CODEC))
+        .copyOnDeath()
+        .build()
+    );
+    PERKS_BY_NAME.put(PerkSoftLanding.NAME, SOFT_LANDING);
+    PerkSoftLanding.REQUIRED_SKILLS.keySet().forEach((skillName) -> SKILLS_TO_PERKS.get(skillName).add(SOFT_LANDING));
 
     SNIPER = Skram.ATTACHMENT_TYPES.register(
       PerkSniper.NAME, () -> AttachmentType.serializable(() -> new PerkSniper())

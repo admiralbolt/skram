@@ -17,7 +17,6 @@ Maybe board:
 * Silk Road: Athletics/Sailing/Mercantile -- some kind of trade between villages quest thing?
 * Tempered Edge: Smithing -- Weapons you craft have +1 damage?
 
-
 Version 1.0.6
 ==============
 * Fixed a bug where fortune was giving 1 more multiple than intended.
@@ -27,7 +26,8 @@ Version 1.0.6
 * Small buff to casting time for a few more spells.
 * Flying Dutchman now grants acrobatics xp when you jump.
 * Added larger bundles! Mega Bundles, Giga Bundles, and Looting Bags. Each holds twice as many items as the previous tier, and can be crafted with a 3x3 grid of the previous tier of bundle.
-* Added a new perk!
+* Fortune effects for blocks now appropriately apply for XP dropped.
+* Added several new perks!
 
 
 Version 1.0.5

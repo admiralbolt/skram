@@ -121,10 +121,12 @@ public class EventHandler {
     if (SkillFarming.isGrowablePlant(event.getState())) {
       // If it's a growable plant, it _must_ be fully grown.
       if (SkillFarming.isPlantFullyGrown(event.getLevel(), event.getState(), event.getPos())) {
+        PerkOvergrowth.addXpOrbToCropHarvest(event);
         SkillFarming.applyFortune(event);
       }
     } else if (!pob.playerOwnedBlocks.containsKey(event.getPos())) {
       SkillBotany.applyFortune(event);
+      PerkOvergrowth.addXpOrbToCropHarvest(event);
       SkillFarming.applyFortune(event);
       SkillMining.applyFortune(event);
       SkillWoodcutting.applyFortune(event);
@@ -385,6 +387,11 @@ public class EventHandler {
   @SubscribeEvent
   public static void ON_ENTITY_HURT_POST(LivingDamageEvent.Post event) {
     PerkPirateering.handleDamageEvent(event);
+  }
+
+  @SubscribeEvent
+  public static void ON_FARMLAND_TRAMPLE(BlockEvent.FarmlandTrampleEvent event) {
+    PerkSoftLanding.handleTrample(event);
   }
 
   @SubscribeEvent
