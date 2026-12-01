@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "skram:item/light_gray_mega_bundle"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": "skram:giga_bundle"
+  },
+  "result": {
+    "id": "skram:looting_bag"
+  }
+}

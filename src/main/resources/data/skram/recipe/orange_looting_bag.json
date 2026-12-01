@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_transmute",
+  "category": "equipment",
+  "group": "bundle_dye",
+  "input": "#skram:looting_bags",
+  "material": "minecraft:orange_dye",
+  "result": {
+    "id": "skram:orange_looting_bag"
+  }
+}

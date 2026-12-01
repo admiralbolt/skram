@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/template_bundle_open_back",
+  "textures": {
+    "layer0": "skram:item/white_mega_bundle_open_back"
+  }
+}

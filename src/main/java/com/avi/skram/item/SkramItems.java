@@ -4,8 +4,11 @@ import com.avi.skram.Skram;
 import com.avi.skram.audio.SkramSounds;
 import com.avi.skram.entity.SkramEntities;
 import net.minecraft.core.component.DataComponentType;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.JukeboxSong;
@@ -14,7 +17,9 @@ import net.minecraft.world.item.SpawnEggItem;
 import net.neoforged.neoforge.registries.DeferredItem;
 
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.function.Supplier;
 
 public class SkramItems {
@@ -92,7 +97,15 @@ public class SkramItems {
   // "Real" items.
   public static DeferredItem<Item> ANCIENT_LAMP;
   public static DeferredItem<Item> GIGA_CHEST_CORE;
+  public static DeferredItem<Item> GIGA_BUNDLE;
+  public static DeferredItem<Item> LOOTING_BAG;
+  public static DeferredItem<Item> MEGA_BUNDLE;
   public static DeferredItem<Item> SPELL_SCROLL;
+  public static final List<String> BUNDLE_COLORS = List.of(
+    "white", "blue", "brown", "light_blue", "pink", "purple", "orange", "cyan",
+    "red", "magenta", "black", "yellow", "green", "lime", "light_gray", "gray"
+  );
+  public static final Map<String, DeferredItem<Item>> COLORED_BUNDLES = new LinkedHashMap<>();
 
 
   // Spawn Eggs.
@@ -130,6 +143,8 @@ public class SkramItems {
   public static final Supplier<DataComponentType<SkillNameDataComponent>> SKILL_NAME_DATA_COMPONENT = Skram.DATA_COMPONENTS.registerComponentType(
     "skill_name", builder -> builder.persistent(SkillNameDataComponent.CODEC)
   );
+
+  public static final Supplier<DataComponentType<Integer>> BUNDLE_CAPACITY = Skram.DATA_COMPONENTS.registerComponentType("bundle_capacity", builder -> builder.persistent(ExtraCodecs.POSITIVE_INT).networkSynchronized(ByteBufCodecs.VAR_INT));
 
   public static List<DeferredItem<Item>> musicDiscs() {
     return List.of(
@@ -170,6 +185,43 @@ public class SkramItems {
     );
 
     GIGA_CHEST_CORE = Skram.ITEMS.registerSimpleItem("giga_chest_core", () -> new Item.Properties().rarity(Rarity.UNCOMMON));
+
+    MEGA_BUNDLE = Skram.ITEMS.register(MegaBundle.NAME,
+      registryName -> new MegaBundle(
+        new Item.Properties()
+          .setId(ResourceKey.create(Registries.ITEM, registryName))
+          .stacksTo(1)
+          .component(BUNDLE_CAPACITY, MegaBundle.MAX_CAPACITY)
+          .component(DataComponents.BUNDLE_CONTENTS, net.minecraft.world.item.component.BundleContents.EMPTY)
+          .rarity(Rarity.UNCOMMON)
+      )
+    );
+
+    GIGA_BUNDLE = Skram.ITEMS.register(GigaBundle.NAME,
+      registryName -> new GigaBundle(
+        new Item.Properties()
+          .setId(ResourceKey.create(Registries.ITEM, registryName))
+          .stacksTo(1)
+          .component(BUNDLE_CAPACITY, GigaBundle.MAX_CAPACITY)
+          .component(DataComponents.BUNDLE_CONTENTS, net.minecraft.world.item.component.BundleContents.EMPTY)
+          .rarity(Rarity.RARE)
+      )
+    );
+
+    LOOTING_BAG = Skram.ITEMS.register(LootingBag.NAME,
+      registryName -> new LootingBag(
+        new Item.Properties()
+          .setId(ResourceKey.create(Registries.ITEM, registryName))
+          .stacksTo(1)
+          .component(BUNDLE_CAPACITY, LootingBag.MAX_CAPACITY)
+          .component(DataComponents.BUNDLE_CONTENTS, net.minecraft.world.item.component.BundleContents.EMPTY)
+          .rarity(Rarity.EPIC)
+      )
+    );
+
+    registerColoredBundles(MegaBundle.NAME, MegaBundle.MAX_CAPACITY, Rarity.UNCOMMON);
+    registerColoredBundles(GigaBundle.NAME, GigaBundle.MAX_CAPACITY, Rarity.RARE);
+    registerColoredBundles(LootingBag.NAME, LootingBag.MAX_CAPACITY, Rarity.EPIC);
 
     SPELL_SCROLL = Skram.ITEMS.register(SpellScroll.NAME,
       registryName -> new SpellScroll(
@@ -276,6 +328,23 @@ public class SkramItems {
     WINDSWEPT_HILLS = Skram.ITEMS.registerSimpleItem("windswept_hills");
     WINDSWEPT_SAVANNA = Skram.ITEMS.registerSimpleItem("windswept_savanna");
     WOODED_BADLANDS = Skram.ITEMS.registerSimpleItem("wooded_badlands");
+  }
+
+  private static void registerColoredBundles(String bundleName, int capacity, Rarity rarity) {
+    for (String color : BUNDLE_COLORS) {
+      String name = color + "_" + bundleName;
+      COLORED_BUNDLES.put(name, Skram.ITEMS.register(name,
+        registryName -> new BundleItem(
+          new Item.Properties()
+            .setId(ResourceKey.create(Registries.ITEM, registryName))
+            .stacksTo(1)
+            .component(BUNDLE_CAPACITY, capacity)
+            .component(DataComponents.BUNDLE_CONTENTS, net.minecraft.world.item.component.BundleContents.EMPTY)
+            .rarity(rarity),
+          capacity
+        )
+      ));
+    }
   }
 
   public static List<DeferredItem<Item>> ALL_RECORDS = new ArrayList<>();

@@ -125,6 +125,11 @@ public class Skram {
           output.accept(stack);
         }
 
+        output.accept(SkramItems.MEGA_BUNDLE.get());
+        output.accept(SkramItems.GIGA_BUNDLE.get());
+        output.accept(SkramItems.LOOTING_BAG.get());
+        SkramItems.COLORED_BUNDLES.values().forEach(output::accept);
+
         SkramItems.musicDiscs().forEach(output::accept);
       })
       .build()
