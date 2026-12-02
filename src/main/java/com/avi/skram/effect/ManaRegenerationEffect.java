@@ -10,6 +10,5 @@ public class ManaRegenerationEffect extends MobEffect {
   protected ManaRegenerationEffect(MobEffectCategory category, int color) {
     super(category, color);
   }
-
   
 }

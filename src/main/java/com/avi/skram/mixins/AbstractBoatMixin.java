@@ -1,11 +1,13 @@
 package com.avi.skram.mixins;
 
+import com.avi.skram.effect.SkramEffects;
 import com.avi.skram.skills.SkillSailing;
 import com.avi.skram.skills.Skills;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.llamalad7.mixinextras.sugar.ref.LocalFloatRef;
 import net.minecraft.core.BlockPos;
 import net.minecraft.tags.FluidTags;
+import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.vehicle.boat.AbstractBoat;
@@ -50,7 +52,9 @@ public class AbstractBoatMixin {
     if (!sailing.enabledAbilities[SkillSailing.SAILING_ACCELERATION_INDEX]) return;
 
     if (this.inputUp) {
-      acceleration.set(acceleration.get() + SkillSailing.BASE_BOAT_ACCELERATION * sailing.getAccelerationBoost());
+      MobEffectInstance instance = player.getEffect(SkramEffects.TAILWIND);
+      float multiplier = (instance == null) ? 1 : 1 + (0.2f * (instance.getAmplifier() + 1));
+      acceleration.set((acceleration.get() + SkillSailing.BASE_BOAT_ACCELERATION * sailing.getAccelerationBoost()) * multiplier);
     }
   }
 

@@ -18,6 +18,7 @@ public class SkramEffects {
   public static Holder<MobEffect> FLANKED;
   public static Holder<MobEffect> HEXED;
   public static Holder<MobEffect> MANA_REGENERATION;
+  public static Holder<MobEffect> TAILWIND;
 
   public static final Holder<Potion> MANA_REGENERATION_POTION = Skram.POTIONS.register("mana_regeneration_potion", registryName -> new Potion(
     registryName.getPath(),
@@ -63,6 +64,13 @@ public class SkramEffects {
         Identifier.fromNamespaceAndPath(Skram.MODID, "effect.mana_regeneration"),
         1.0,
         AttributeModifier.Operation.ADD_VALUE
+      )
+    );
+
+    TAILWIND = Skram.EFFECTS.register(
+      TailwindEffect.NAME, () -> new TailwindEffect(
+        MobEffectCategory.BENEFICIAL,
+        MathUtils.getColorValue(Palette.TEAL)
       )
     );
   }

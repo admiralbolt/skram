@@ -38,6 +38,7 @@ public class Spells {
   public static Spell RALLY = new SpellRally();
   public static Spell REPULSION = new SpellRepulsion();
   public static Spell SAP = new SpellSap();
+  public static Spell TAILWIND = new SpellTailwind();
 
   public static Map<String, Spell> SPELLS_BY_NAME = ImmutableMap.<String, Spell>builder()
     .put(SpellBlueSky.NAME, BLUE_SKY)
@@ -66,6 +67,7 @@ public class Spells {
     .put(SpellRally.NAME, RALLY)
     .put(SpellRepulsion.NAME, REPULSION)
     .put(SpellSap.NAME, SAP)
+    .put(SpellTailwind.NAME, TAILWIND)
     .build();
 
   public static List<String> ALL_SPELLS = SPELLS_BY_NAME.keySet().stream().sorted().toList();

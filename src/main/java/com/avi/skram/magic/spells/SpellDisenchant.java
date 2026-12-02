@@ -20,7 +20,7 @@ public class SpellDisenchant extends Spell {
   public static String NAME = "disenchant";
   public static int REQUIRED_MAGIC_LEVEL = 20;
   public static int COST = 2000;
-  public static int CASTING_TICKS = 100;
+  public static int CASTING_TICKS = 80;
 
   public SpellDisenchant() {
     super(NAME, REQUIRED_MAGIC_LEVEL, COST, CASTING_TICKS, SkramSounds.SPELL_CAST_GENERIC7);

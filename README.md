@@ -8,6 +8,7 @@ TODO
 * New bosses.
 * New dimension.
 * Some new perks!
+* Potion Belt
 
 
 Maybe board:
@@ -27,7 +28,7 @@ Version 1.0.6
 * Flying Dutchman now grants acrobatics xp when you jump.
 * Added larger bundles! Mega Bundles, Giga Bundles, and Looting Bags. Each holds twice as many items as the previous tier, and can be crafted with a 3x3 grid of the previous tier of bundle.
 * Fortune effects for blocks now appropriately apply for XP dropped.
-* Added several new perks!
+* Added a few new perks!
 
 
 Version 1.0.5
