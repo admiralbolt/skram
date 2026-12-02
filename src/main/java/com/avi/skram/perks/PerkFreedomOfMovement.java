@@ -18,7 +18,7 @@ import java.util.Map;
 
 public class PerkFreedomOfMovement extends Perk {
   public static final String NAME = "freedom_of_movement";
-  public static final String DESCRIPTION = "Move freely through obstacles.";
+  public static final String DESCRIPTION = "Gain immunity to slowness, and instantly destroy cobwebs on touching them.";
   public static final Map<String, Integer> REQUIRED_SKILLS = ImmutableMap.<String, Integer>builder()
     .put(SkillAthletics.NAME, 50)
     .build();

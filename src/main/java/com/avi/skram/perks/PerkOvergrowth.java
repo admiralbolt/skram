@@ -15,7 +15,7 @@ import java.util.Map;
 
 public class PerkOvergrowth extends Perk {
   public static final String NAME = "overgrowth";
-  public static final String DESCRIPTION = "Harness the power of nature.";
+  public static final String DESCRIPTION = "Harvesting a fully grown crop drops 1 xp.";
   public static final Map<String, Integer> REQUIRED_SKILLS = ImmutableMap.<String, Integer>builder()
     .put(SkillFarming.NAME, 30)
     .put(SkillMagic.NAME, 20)

@@ -20,7 +20,7 @@ import java.util.Map;
 
 public class PerkSoftLanding extends Perk {
   public static final String NAME = "soft_landing";
-  public static final String DESCRIPTION = "Reduce damage from falling.";
+  public static final String DESCRIPTION = "Falling no longer disturbs crops.";
   public static final Map<String, Integer> REQUIRED_SKILLS = ImmutableMap.<String, Integer>builder()
     .put(SkillAcrobatics.NAME, 25)
     .put(SkillFarming.NAME, 15)
