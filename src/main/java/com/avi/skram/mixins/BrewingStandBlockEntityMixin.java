@@ -1,6 +1,5 @@
 package com.avi.skram.mixins;
 
-import com.avi.skram.Skram;
 import com.avi.skram.blocks.BlockData;
 import com.avi.skram.blocks.PlayerOwnedBlocks;
 import com.avi.skram.blocks.PlayerOwnedData;
@@ -14,7 +13,6 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.alchemy.PotionContents;
@@ -76,26 +74,15 @@ public class BrewingStandBlockEntityMixin {
     if (owner == null) return;
 
     SkillBrewing brewing = owner.getData(Skills.BREWING);
+    float durationScale = brewing.enabledAbilities[SkillBrewing.POTION_EFFICACY_INDEX]
+      ? 1 + brewing.getPotionEfficacy()
+      : 1;
 
     for (ItemStack stack : items) {
       PotionContents contents = stack.get(DataComponents.POTION_CONTENTS);
-      if (contents == null) return;
+      if (contents == null) continue;
 
-      for (MobEffectInstance instance : contents.getAllEffects()) {
-        try {
-          if (instance.getDuration() <= 1) {
-            int newAmplifier = (int) (instance.getAmplifier() * (1 + brewing.getPotionEfficacy()));
-            if (newAmplifier == instance.getAmplifier()) continue;
-
-            ReflectionUtils.setFieldValue(instance, "amplifier", newAmplifier);
-          } else {
-            int newDuration = (int) (instance.getDuration() * (1 + brewing.getPotionEfficacy()));
-            ReflectionUtils.setFieldValue(instance, "duration", newDuration);
-          }
-        } catch (NoSuchFieldException | IllegalAccessException e) {
-          Skram.LOGGER.error("Failed to increase thrown potion effect duration: ", e);
-        }
-      }
+      stack.set(DataComponents.POTION_DURATION_SCALE, durationScale);
     }
 
     brewing.addXpForItems(owner, items);
