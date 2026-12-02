@@ -29,6 +29,7 @@ Version 1.0.6
 * Added larger bundles! Mega Bundles, Giga Bundles, and Looting Bags. Each holds twice as many items as the previous tier, and can be crafted with a 3x3 grid of the previous tier of bundle.
 * Fortune effects for blocks now appropriately apply for XP dropped.
 * Added a few new perks!
+* Added a new spell!
 
 
 Version 1.0.5
