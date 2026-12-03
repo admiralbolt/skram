@@ -40,6 +40,10 @@ repositories {
     maven {
         url "https://girafi.dk/maven/"
     }
+    maven {
+        name = "Curios"
+        url = uri("https://maven.theillusivec4.top/")
+    }
 }
 
 base {
@@ -143,6 +147,10 @@ dependencies {
 
     // Map.
     implementation "curse.maven:xaeros-minimap-263420:9323154"
+
+    // Curios
+    runtimeOnly "top.theillusivec4.curios:curios-neoforge:17.0.0+26.3"
+    compileOnly "top.theillusivec4.curios:curios-neoforge:17.0.0+26.3:api"
 
     // MISC PILE.
     implementation "curse.maven:better-combat-by-daedelus-639842:8906530"
