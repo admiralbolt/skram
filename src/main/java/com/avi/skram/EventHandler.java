@@ -474,6 +474,11 @@ public class EventHandler {
       ServerPayloadHandler::handleSpellEquipPacket
     );
     registrar.playToServer(
+      FavoriteSpellPacket.TYPE,
+      FavoriteSpellPacket.STREAM_CODEC,
+      ServerPayloadHandler::handleFavoriteSpellPacket
+    );
+    registrar.playToServer(
       CastingSyncServerPacket.TYPE,
       CastingSyncServerPacket.STREAM_CODEC,
       ServerPayloadHandler::handleCastingSyncPacket

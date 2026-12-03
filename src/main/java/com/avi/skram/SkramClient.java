@@ -1,6 +1,7 @@
 package com.avi.skram;
 
 import com.avi.skram.client.SkramMagicClient;
+import com.avi.skram.client.screens.FavoriteSpellRadialScreen;
 import com.avi.skram.client.screens.GigaChestScreen;
 import com.avi.skram.client.screens.MegaChestScreen;
 import com.avi.skram.inventory.SkramMenus;
@@ -40,6 +41,7 @@ public class SkramClient {
   public static final KeyMapping.Category SKRAM_CATEGORY = new KeyMapping.Category(Identifier.fromNamespaceAndPath(Skram.MODID, "skram"));
   public static final Lazy<KeyMapping> OPEN_SKILLS_UI = Lazy.of(() -> new KeyMapping("key.skram.open_skills_ui", InputConstants.Type.KEYBOARD, InputConstants.KEY_R, SKRAM_CATEGORY));
   public static final Lazy<KeyMapping> CAST_SPELL = Lazy.of(() -> new KeyMapping("key.skram.cast_spell", InputConstants.Type.KEYBOARD, InputConstants.KEY_C, SKRAM_CATEGORY));
+  public static final Lazy<KeyMapping> OPEN_FAVORITE_SPELLS = Lazy.of(() -> new KeyMapping("key.skram.open_favorite_spells", InputConstants.Type.KEYBOARD, InputConstants.KEY_V, SKRAM_CATEGORY));
 
   public static final Identifier CUSTOM_LAYER = Identifier.fromNamespaceAndPath(Skram.MODID, "asdf");
 
@@ -65,8 +67,9 @@ public class SkramClient {
 
   @SubscribeEvent
   public static void registerKeyBindings(RegisterKeyMappingsEvent event) {
-    event.register(OPEN_SKILLS_UI.get());
     event.register(CAST_SPELL.get());
+    event.register(OPEN_FAVORITE_SPELLS.get());
+    event.register(OPEN_SKILLS_UI.get());
   }
 
 
@@ -81,6 +84,13 @@ public class SkramClient {
 
     while (CAST_SPELL.get().consumeClick()) {
       SkramMagicClient.castStart();
+    }
+
+    while (OPEN_FAVORITE_SPELLS.get().consumeClick()) {
+      Minecraft mc = Minecraft.getInstance();
+      if (mc.player != null && mc.gui.screen() == null) {
+        mc.setScreenAndShow(new FavoriteSpellRadialScreen());
+      }
     }
   }
 

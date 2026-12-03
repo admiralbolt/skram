@@ -36,6 +36,7 @@ public class SkramMagic {
 
   public static Supplier<AttachmentType<SpellCastingInfo>> SPELL_CASTING_INFO;
   public static Supplier<AttachmentType<Spellbook>> SPELLBOOK;
+  public static Supplier<AttachmentType<FavoriteSpells>> FAVORITE_SPELLS;
 
   public static void register() {
     SPELL_CASTING_INFO = Skram.ATTACHMENT_TYPES.register(
@@ -48,6 +49,13 @@ public class SkramMagic {
     SPELLBOOK = Skram.ATTACHMENT_TYPES.register(
       Spellbook.NAME, () -> AttachmentType.serializable(() -> new Spellbook())
         .sync(Spellbook.STREAM_CODEC)
+        .copyOnDeath()
+        .build()
+    );
+
+    FAVORITE_SPELLS = Skram.ATTACHMENT_TYPES.register(
+      FavoriteSpells.NAME, () -> AttachmentType.serializable(() -> new FavoriteSpells())
+        .sync(FavoriteSpells.STREAM_CODEC)
         .copyOnDeath()
         .build()
     );

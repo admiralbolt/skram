@@ -18,6 +18,13 @@ Maybe board:
 * Silk Road: Athletics/Sailing/Mercantile -- some kind of trade between villages quest thing?
 * Tempered Edge: Smithing -- Weapons you craft have +1 damage?
 
+Version 1.0.7
+=============
+* Fixed display for Giga Bundles.
+* Fixed descriptions for some of the new perks.
+* Added spell favoriting! Favorite some spells then press & hold V to open and equip from your favorites!
+
+
 Version 1.0.6
 ==============
 * Fixed a bug where fortune was giving 1 more multiple than intended.

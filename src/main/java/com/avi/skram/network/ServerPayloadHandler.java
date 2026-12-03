@@ -1,6 +1,7 @@
 package com.avi.skram.network;
 
 import com.avi.skram.Skram;
+import com.avi.skram.magic.FavoriteSpells;
 import com.avi.skram.magic.SkramMagic;
 import com.avi.skram.magic.SpellCastingInfo;
 import com.avi.skram.magic.Spellbook;
@@ -103,6 +104,22 @@ public class ServerPayloadHandler {
     SpellCastingInfo castingInfo = player.getData(SkramMagic.SPELL_CASTING_INFO);
     castingInfo.equippedSpellName = packet.name();
     // Don't call player.setData(), we don't need to sync back to the client.
+  }
+
+  public static void handleFavoriteSpellPacket(final FavoriteSpellPacket packet, final IPayloadContext context) {
+    Player player = context.player();
+    if (!Spells.SPELLS_BY_NAME.containsKey(packet.name())) return;
+
+    Spellbook spellbook = player.getData(SkramMagic.SPELLBOOK);
+    if (!spellbook.knownSpells.contains(packet.name())) return;
+
+    FavoriteSpells favoriteSpells = player.getData(SkramMagic.FAVORITE_SPELLS);
+    if (packet.favorite()) {
+      if (!favoriteSpells.addFavorite(packet.name())) return;
+    } else {
+      favoriteSpells.removeFavorite(packet.name());
+    }
+    player.setData(SkramMagic.FAVORITE_SPELLS, favoriteSpells);
   }
 
   // We receive this from the client, and should update the values of the server side data attachment accordingly.
