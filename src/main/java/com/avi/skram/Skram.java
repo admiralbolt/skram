@@ -130,6 +130,8 @@ public class Skram {
         output.accept(SkramItems.LOOTING_BAG.get());
         SkramItems.COLORED_BUNDLES.values().forEach(output::accept);
 
+        SkramItems.ADD_TO_CREATIVE_TAB.forEach(output::accept);
+
         SkramItems.musicDiscs().forEach(output::accept);
       })
       .build()

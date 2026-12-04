@@ -3,6 +3,7 @@ package com.avi.skram.item;
 import com.avi.skram.Skram;
 import com.avi.skram.audio.SkramSounds;
 import com.avi.skram.entity.SkramEntities;
+import com.avi.skram.item.curios.charm.ManaEarrings;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
@@ -23,6 +24,8 @@ import java.util.Map;
 import java.util.function.Supplier;
 
 public class SkramItems {
+
+  public static List<DeferredItem<Item>> ADD_TO_CREATIVE_TAB = new ArrayList<>();
 
   // All of these are icons used for UI stuff, and not real items.
   public static DeferredItem<Item> AWESOME_SNAKE;
@@ -106,6 +109,9 @@ public class SkramItems {
     "red", "magenta", "black", "yellow", "green", "lime", "light_gray", "gray"
   );
   public static final Map<String, DeferredItem<Item>> COLORED_BUNDLES = new LinkedHashMap<>();
+
+  // Curios!
+  public static DeferredItem<Item> MANA_EARRINGS;
 
 
   // Spawn Eggs.
@@ -222,6 +228,16 @@ public class SkramItems {
     registerColoredBundles(MegaBundle.NAME, MegaBundle.MAX_CAPACITY, Rarity.UNCOMMON);
     registerColoredBundles(GigaBundle.NAME, GigaBundle.MAX_CAPACITY, Rarity.RARE);
     registerColoredBundles(LootingBag.NAME, LootingBag.MAX_CAPACITY, Rarity.EPIC);
+
+    MANA_EARRINGS = Skram.ITEMS.register(ManaEarrings.NAME,
+    registryName -> new ManaEarrings(
+      new Item.Properties()
+        .setId(ResourceKey.create(Registries.ITEM, registryName))
+        .stacksTo(1)
+        .rarity(Rarity.UNCOMMON)
+      )
+    );
+    ADD_TO_CREATIVE_TAB.add(MANA_EARRINGS);
 
     SPELL_SCROLL = Skram.ITEMS.register(SpellScroll.NAME,
       registryName -> new SpellScroll(
