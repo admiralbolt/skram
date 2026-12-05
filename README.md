@@ -23,6 +23,7 @@ Version 1.0.7
 * Fixed display for Giga Bundles & Looting Bags.
 * Fixed descriptions for some of the new perks.
 * Fixed some requirements for perks requiring unobtainable items.
+* Conjure Supplies spell now gives water bottles instead of uncraftable potions.
 * Added spell favoriting! Favorite some spells then press & hold V to open and equip from your favorites!
 
 

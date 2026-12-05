@@ -33,7 +33,6 @@ public class PerkClusterBomb extends Perk {
 
   public static List<ItemStack> getResearchCost() {
     return List.of(
-      new ItemStack(Items.POTION, 2),
       new ItemStack(Items.REDSTONE, 128),
       new ItemStack(Items.GLOWSTONE_DUST, 128),
       new ItemStack(Items.GUNPOWDER, 128)

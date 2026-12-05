@@ -4,6 +4,8 @@ import com.avi.skram.audio.SkramSounds;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.alchemy.PotionContents;
+import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.phys.BlockHitResult;
 
 public class SpellConjureSupplies extends Spell {
@@ -23,7 +25,7 @@ public class SpellConjureSupplies extends Spell {
 
     player.getInventory().add(new ItemStack(Items.TORCH, 3));
     player.getInventory().add(new ItemStack(Items.BREAD, 2));
-    player.getInventory().add(new ItemStack(Items.POTION, 1));
+    player.getInventory().add(PotionContents.createItemStack(Items.POTION, Potions.WATER));
   }
 
   @Override
