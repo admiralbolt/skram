@@ -7,6 +7,8 @@ import io.netty.buffer.ByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.alchemy.PotionContents;
+import net.minecraft.world.item.alchemy.Potions;
 
 import java.util.List;
 import java.util.Map;
@@ -22,7 +24,7 @@ public class PerkGrenadier extends Perk {
 
   public static List<ItemStack> getResearchCost() {
     return List.of(
-      new ItemStack(Items.SPLASH_POTION, 12),
+      new ItemStack(Items.GUNPOWDER, 64),
       new ItemStack(Items.SPECTRAL_ARROW, 128)
     );
   }
