@@ -8,6 +8,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.valueproviders.ConstantInt;
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.DropExperienceBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -16,18 +17,17 @@ import net.minecraft.world.level.material.MapColor;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredItem;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.function.Supplier;
 
 public class SkramBlocks {
 
+  public static List<DeferredBlock<? extends Block>> ADD_TO_CREATIVE_TAB = new ArrayList<>();
+
   public static DeferredBlock<GigaChestBlock> GIGA_CHEST;
-  public static DeferredItem<BlockItem> GIGA_CHEST_ITEM;
   public static DeferredBlock<MegaChestBlock> MEGA_CHEST;
-  public static DeferredItem<BlockItem> MEGA_CHEST_ITEM;
-
   public static DeferredBlock<DropExperienceBlock> RAW_SILVER_BLOCK;
-  public static DeferredItem<BlockItem> RAW_SILVER_BLOCK_ITEM;
-
   public static DeferredBlock<DropExperienceBlock> SILVER_ORE;
 
   public static Supplier<BlockEntityType<GigaChestBlockEntity>> GIGA_CHEST_BLOCK_ENTITY;
@@ -44,7 +44,7 @@ public class SkramBlocks {
           .setId(ResourceKey.create(Registries.BLOCK, registryName))
       )
     );
-    GIGA_CHEST_ITEM = Skram.ITEMS.registerSimpleBlockItem(GIGA_CHEST);
+    registerItemAndCreative(GIGA_CHEST);
 
     MEGA_CHEST = Skram.BLOCKS.register(
       MegaChestBlock.NAME, (registryName) -> new MegaChestBlock(
@@ -56,7 +56,7 @@ public class SkramBlocks {
           .setId(ResourceKey.create(Registries.BLOCK, registryName))
       )
     );
-    MEGA_CHEST_ITEM = Skram.ITEMS.registerSimpleBlockItem(MEGA_CHEST);
+    registerItemAndCreative(MEGA_CHEST);
 
     RAW_SILVER_BLOCK = Skram.BLOCKS.register(
       "raw_silver_block", registryName -> new DropExperienceBlock(
@@ -68,7 +68,7 @@ public class SkramBlocks {
           .setId(ResourceKey.create(Registries.BLOCK, registryName))
       )
     );
-    RAW_SILVER_BLOCK_ITEM = Skram.ITEMS.registerSimpleBlockItem(RAW_SILVER_BLOCK);
+    registerItemAndCreative(RAW_SILVER_BLOCK);
 
     SILVER_ORE = Skram.BLOCKS.register(
       "silver_ore", registryName -> new DropExperienceBlock(
@@ -80,6 +80,12 @@ public class SkramBlocks {
           .setId(ResourceKey.create(Registries.BLOCK, registryName))
       )
     );
+    registerItemAndCreative(SILVER_ORE);
+  }
+
+  public static void registerItemAndCreative(DeferredBlock<? extends Block> holder) {
+    Skram.ITEMS.registerSimpleBlockItem(holder);
+    ADD_TO_CREATIVE_TAB.add(holder);
   }
 
   public static void registerBlockEntities() {

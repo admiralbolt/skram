@@ -117,8 +117,6 @@ public class Skram {
           stack.set(SkramItems.SPELL_NAME_DATA_COMPONENT.get(), new SpellNameDataComponent(spellName));
           output.accept(stack);
         }
-        output.accept(SkramBlocks.MEGA_CHEST_ITEM.get());
-        output.accept(SkramBlocks.GIGA_CHEST_ITEM.get());
         for (String skillName : Skills.SKILLS_BY_NAME.keySet().stream().sorted().toList()) {
           ItemStack stack = new ItemStack(SkramItems.ANCIENT_LAMP.get());
           stack.set(SkramItems.SKILL_NAME_DATA_COMPONENT.get(), new SkillNameDataComponent(skillName));
@@ -128,9 +126,9 @@ public class Skram {
         output.accept(SkramItems.MEGA_BUNDLE.get());
         output.accept(SkramItems.GIGA_BUNDLE.get());
         output.accept(SkramItems.LOOTING_BAG.get());
-        output.accept(SkramBlocks.RAW_SILVER_BLOCK.get());
         SkramItems.COLORED_BUNDLES.values().forEach(output::accept);
 
+        SkramBlocks.ADD_TO_CREATIVE_TAB.forEach(holder -> output.accept(holder.get().asItem()));
         SkramItems.ADD_TO_CREATIVE_TAB.forEach(output::accept);
 
         SkramItems.musicDiscs().forEach(output::accept);

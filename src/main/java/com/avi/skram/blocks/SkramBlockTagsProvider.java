@@ -17,7 +17,8 @@ public class SkramBlockTagsProvider extends BlockTagsProvider {
   @Override
   protected void addTags(HolderLookup.@NonNull Provider provider) {
     this.tag(BlockTags.MINEABLE_WITH_PICKAXE).add(SkramBlocks.RAW_SILVER_BLOCK.key());
+    this.tag(BlockTags.MINEABLE_WITH_PICKAXE).add(SkramBlocks.SILVER_ORE.key());
 
-    this.tag(BlockTags.ORES).add(SkramBlocks.RAW_SILVER_BLOCK.key());
+    this.tag(BlockTags.ORES).add(SkramBlocks.SILVER_ORE.key());
   }
 }
