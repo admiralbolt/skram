@@ -1,11 +1,7 @@
 package com.avi.skram.item.curios.charm;
 
 import com.avi.skram.Skram;
-import com.avi.skram.item.SkramItems;
-import com.avi.skram.item.SpellNameDataComponent;
 import com.avi.skram.magic.SkramMagic;
-import com.avi.skram.magic.spells.Spell;
-import com.avi.skram.magic.spells.Spells;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
@@ -56,6 +52,5 @@ public class ManaEarrings extends Item implements ICurioItem {
 
     manaRegen.removeModifier(MANA_EARRING_REGEN);
   }
-
 
 }

@@ -128,6 +128,7 @@ public class Skram {
         output.accept(SkramItems.MEGA_BUNDLE.get());
         output.accept(SkramItems.GIGA_BUNDLE.get());
         output.accept(SkramItems.LOOTING_BAG.get());
+        output.accept(SkramBlocks.RAW_SILVER_BLOCK.get());
         SkramItems.COLORED_BUNDLES.values().forEach(output::accept);
 
         SkramItems.ADD_TO_CREATIVE_TAB.forEach(output::accept);

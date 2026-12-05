@@ -1,6 +1,7 @@
 package com.avi.skram.loot;
 
 import com.avi.skram.Skram;
+import com.avi.skram.blocks.SkramBlockTagsProvider;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.data.loot.LootTableProvider;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
@@ -27,13 +28,17 @@ public class SkramLoot {
   @SubscribeEvent
   public static void gatherData(GatherDataEvent.Client event) {
     event.createProvider(SkramGlobalLootModifierProvider::new);
+    event.addProvider(new SkramBlockTagsProvider(
+      event.getGenerator().getPackOutput(),
+      event.getWorldLookupProvider(),
+      Skram.MODID
+    ));
   }
 
   @SubscribeEvent
   public static void gatherRegistryData(GatherDataRegistryEntriesEvent event) {
     event.gatherFor(Skram.MODID).lootTable(new LootTableProvider.SubProviderEntry(SkramEntityLootProvider::new, LootContextParamSets.ENTITY));
     event.gatherFor(Skram.MODID).recipe(SkramRecipeProvider::new);
-
   }
 
 }

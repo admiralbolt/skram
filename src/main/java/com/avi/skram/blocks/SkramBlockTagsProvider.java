@@ -1,0 +1,23 @@
+package com.avi.skram.blocks;
+
+import net.minecraft.core.HolderLookup;
+import net.minecraft.data.PackOutput;
+import net.minecraft.tags.BlockTags;
+import net.neoforged.neoforge.common.data.BlockTagsProvider;
+import org.jspecify.annotations.NonNull;
+
+import java.util.concurrent.CompletableFuture;
+
+public class SkramBlockTagsProvider extends BlockTagsProvider {
+
+  public SkramBlockTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider, String modId) {
+    super(output, lookupProvider, modId);
+  }
+
+  @Override
+  protected void addTags(HolderLookup.@NonNull Provider provider) {
+    this.tag(BlockTags.MINEABLE_WITH_PICKAXE).add(SkramBlocks.RAW_SILVER_BLOCK.key());
+
+    this.tag(BlockTags.ORES).add(SkramBlocks.RAW_SILVER_BLOCK.key());
+  }
+}

@@ -38,9 +38,9 @@ colors = {
     "lightest": (34, 212, 255, 255)
   },
   "giga_bundle": {
-    "dark": (85, 0, 52, 255),
-    "lighter": (113, 0, 70, 255),
-    "lightest": (142, 0, 87, 255)
+    "dark": (85, 0, 72, 255),
+    "lighter": (113, 0, 90, 255),
+    "lightest": (142, 0, 107, 255)
   },
   "mega_bundle": {
     "dark": (57, 0, 0, 255),
