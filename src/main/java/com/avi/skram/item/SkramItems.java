@@ -2,19 +2,24 @@ package com.avi.skram.item;
 
 import com.avi.skram.Skram;
 import com.avi.skram.audio.SkramSounds;
+import com.avi.skram.blocks.SkramBlockTags;
 import com.avi.skram.entity.SkramEntities;
 import com.avi.skram.item.curios.charm.ManaEarrings;
+import com.google.common.collect.Maps;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.JukeboxSong;
-import net.minecraft.world.item.Rarity;
-import net.minecraft.world.item.SpawnEggItem;
+import net.minecraft.world.item.*;
+import net.minecraft.world.item.equipment.ArmorMaterial;
+import net.minecraft.world.item.equipment.ArmorType;
+import net.minecraft.world.item.equipment.EquipmentAssets;
 import net.neoforged.neoforge.registries.DeferredItem;
 
 import java.util.ArrayList;
@@ -26,6 +31,25 @@ import java.util.function.Supplier;
 public class SkramItems {
 
   public static List<DeferredItem<Item>> ADD_TO_CREATIVE_TAB = new ArrayList<>();
+
+  public static final ToolMaterial ASTRALITE_MATERIAL = new ToolMaterial(
+    SkramBlockTags.INCORRECT_DROPS_FOR_ASTRALITE,
+    3000,
+    13.0f,
+    6.0f,
+    24,
+    SkramItemTags.ASTRALITE_TOOL_MATERIALS
+  );
+
+  public static final ArmorMaterial ASTRALITE_ARMOR_MATERIAL = new ArmorMaterial(
+    50, makeDefense(5, 8, 10, 5, 27), 18, SoundEvents.ARMOR_EQUIP_NETHERITE, 5.0F, 0.4F, SkramItemTags.REPAIRS_ASTRALITE_ARMOR, ResourceKey.create(EquipmentAssets.ROOT_ID, Identifier.fromNamespaceAndPath(Skram.MODID, "astralite_armor"))
+  );
+
+  private static Map<ArmorType, Integer> makeDefense(int boots, int legs, int chest, int helm, int body) {
+    return Maps.newEnumMap(
+      Map.of(ArmorType.BOOTS, boots, ArmorType.LEGGINGS, legs, ArmorType.CHESTPLATE, chest, ArmorType.HELMET, helm, ArmorType.BODY, body)
+    );
+  }
 
   // All of these are icons used for UI stuff, and not real items.
   public static DeferredItem<Item> AWESOME_SNAKE;
@@ -116,9 +140,19 @@ public class SkramItems {
   );
   public static final Map<String, DeferredItem<Item>> COLORED_BUNDLES = new LinkedHashMap<>();
 
+  public static DeferredItem<Item> ASTRALITE_AXE;
+  public static DeferredItem<Item> ASTRALITE_HOE;
+  public static DeferredItem<Item> ASTRALITE_SHOVEL;
+  public static DeferredItem<Item> ASTRALITE_PICKAXE;
+
+  public static DeferredItem<Item> ASTRALITE_SWORD;
+  public static DeferredItem<Item> ASTRALITE_HELMET;
+  public static DeferredItem<Item> ASTRALITE_CHEST;
+  public static DeferredItem<Item> ASTRALITE_LEGGINGS;
+  public static DeferredItem<Item> ASTRALITE_BOOTS;
+
   // Curios!
   public static DeferredItem<Item> MANA_EARRINGS;
-
 
   // Spawn Eggs.
   public static DeferredItem<Item> SPAWN_EGG_ENDER_CREEPER;
@@ -241,6 +275,26 @@ public class SkramItems {
     registerColoredBundles(MegaBundle.NAME, MegaBundle.MAX_CAPACITY, Rarity.UNCOMMON);
     registerColoredBundles(GigaBundle.NAME, GigaBundle.MAX_CAPACITY, Rarity.RARE);
     registerColoredBundles(LootingBag.NAME, LootingBag.MAX_CAPACITY, Rarity.EPIC);
+
+    ASTRALITE_AXE = Skram.ITEMS.registerItem("astralite_axe", properties -> new Item(properties.axe(ASTRALITE_MATERIAL, 5.0f, -3.0f).fireResistant()));
+    ASTRALITE_HOE = Skram.ITEMS.registerItem("astralite_hoe", properties -> new Item(properties.hoe(ASTRALITE_MATERIAL, -4.0f, 0.0f).fireResistant()));
+    ASTRALITE_SHOVEL = Skram.ITEMS.registerItem("astralite_shovel", properties -> new Item(properties.shovel(ASTRALITE_MATERIAL, -4.0f, 0.0f).fireResistant()));
+    ASTRALITE_PICKAXE = Skram.ITEMS.registerItem("astralite_pickaxe", properties -> new Item(properties.pickaxe(ASTRALITE_MATERIAL, -4.0f, 0.0f).fireResistant()));
+    ASTRALITE_SWORD = Skram.ITEMS.registerItem("astralite_sword", properties -> new Item(properties.sword(ASTRALITE_MATERIAL, -3.0f, -2.4f).fireResistant()));
+    ASTRALITE_HELMET = Skram.ITEMS.registerItem("astralite_helmet", properties -> new Item(properties.humanoidArmor(ASTRALITE_ARMOR_MATERIAL, ArmorType.HELMET).fireResistant()));
+    ASTRALITE_CHEST = Skram.ITEMS.registerItem("astralite_chest", properties -> new Item(properties.humanoidArmor(ASTRALITE_ARMOR_MATERIAL, ArmorType.CHESTPLATE).fireResistant()));
+    ASTRALITE_LEGGINGS = Skram.ITEMS.registerItem("astralite_leggings", properties -> new Item(properties.humanoidArmor(ASTRALITE_ARMOR_MATERIAL, ArmorType.LEGGINGS).fireResistant()));
+    ASTRALITE_BOOTS = Skram.ITEMS.registerItem("astralite_boots", properties -> new Item(properties.humanoidArmor(ASTRALITE_ARMOR_MATERIAL, ArmorType.BOOTS).fireResistant()));
+
+    ADD_TO_CREATIVE_TAB.add(ASTRALITE_AXE);
+    ADD_TO_CREATIVE_TAB.add(ASTRALITE_HOE);
+    ADD_TO_CREATIVE_TAB.add(ASTRALITE_SHOVEL);
+    ADD_TO_CREATIVE_TAB.add(ASTRALITE_PICKAXE);
+    ADD_TO_CREATIVE_TAB.add(ASTRALITE_SWORD);
+    ADD_TO_CREATIVE_TAB.add(ASTRALITE_HELMET);
+    ADD_TO_CREATIVE_TAB.add(ASTRALITE_CHEST);
+    ADD_TO_CREATIVE_TAB.add(ASTRALITE_LEGGINGS);
+    ADD_TO_CREATIVE_TAB.add(ASTRALITE_BOOTS);
 
     MANA_EARRINGS = Skram.ITEMS.register(ManaEarrings.NAME,
     registryName -> new ManaEarrings(
