@@ -1,4 +1,4 @@
-package com.avi.skram.loot;
+package com.avi.skram.datagen;
 
 import com.avi.skram.blocks.SkramBlocks;
 import com.avi.skram.item.SkramItems;
@@ -22,7 +22,8 @@ public class SkramBlockLoot extends BlockLootSubProvider {
       SkramBlocks.MEGA_CHEST.get(),
       SkramBlocks.GIGA_CHEST.get(),
       SkramBlocks.RAW_SILVER_BLOCK.get(),
-      SkramBlocks.SILVER_ORE.get()
+      SkramBlocks.SILVER_ORE.get(),
+      SkramBlocks.DEEPSLATE_SILVER_ORE.get()
     );
   }
 
@@ -32,5 +33,6 @@ public class SkramBlockLoot extends BlockLootSubProvider {
     this.dropSelf(SkramBlocks.GIGA_CHEST.get());
     this.dropSelf(SkramBlocks.RAW_SILVER_BLOCK.get());
     this.add(SkramBlocks.SILVER_ORE.get(), block -> this.createOreDrop(block, SkramItems.RAW_SILVER.get()));
+    this.add(SkramBlocks.DEEPSLATE_SILVER_ORE.get(), block -> this.createOreDrop(block, SkramItems.RAW_SILVER.get()));
   }
 }

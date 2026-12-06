@@ -29,6 +29,7 @@ public class SkramBlocks {
   public static DeferredBlock<MegaChestBlock> MEGA_CHEST;
   public static DeferredBlock<DropExperienceBlock> RAW_SILVER_BLOCK;
   public static DeferredBlock<DropExperienceBlock> SILVER_ORE;
+  public static DeferredBlock<DropExperienceBlock> DEEPSLATE_SILVER_ORE;
 
   public static Supplier<BlockEntityType<GigaChestBlockEntity>> GIGA_CHEST_BLOCK_ENTITY;
   public static Supplier<BlockEntityType<MegaChestBlockEntity>> MEGA_CHEST_BLOCK_ENTITY;
@@ -76,11 +77,23 @@ public class SkramBlocks {
         BlockBehaviour.Properties.of()
           .mapColor(MapColor.STONE)
           .requiresCorrectToolForDrops()
-          .strength(4.5f, 3.5f)
+          .strength(3.0f, 3.5f)
           .setId(ResourceKey.create(Registries.BLOCK, registryName))
       )
     );
     registerItemAndCreative(SILVER_ORE);
+
+    DEEPSLATE_SILVER_ORE = Skram.BLOCKS.register(
+      "deepslate_silver_ore", registryName -> new DropExperienceBlock(
+        UniformInt.of(1, 2),
+        BlockBehaviour.Properties.of()
+          .mapColor(MapColor.DEEPSLATE)
+          .requiresCorrectToolForDrops()
+          .strength(4.5f, 3.0f)
+          .setId(ResourceKey.create(Registries.BLOCK, registryName))
+      )
+    );
+    registerItemAndCreative(DEEPSLATE_SILVER_ORE);
   }
 
   public static void registerItemAndCreative(DeferredBlock<? extends Block> holder) {

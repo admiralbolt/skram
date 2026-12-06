@@ -1,0 +1,6 @@
+// 26.3	2026-12-05T19:15:55.067032	skram-global/Registries for skram_add_registries
+504d1f4a59ce471706bb3a2a472480dc86d7bfbd data/skram/neoforge/biome_modifier/add_overworld_silver_ore.json
+a18af04712670965425d79d04b866a8b61265f17 data/skram/neoforge/biome_modifier/add_overworld_silver_ore_lower.json
+40df7e368744cb6d39d0143fee1bd1568ad70a98 data/skram/worldgen/feature/overworld_silver_ore.json
+84c4d24103ccf5af8f47f4d637fd795a49609606 data/skram/worldgen/placed_feature/ore_silver.json
+c5e8bdfb9055c2aadc84cb044ba9a25fcc3eb59c data/skram/worldgen/placed_feature/ore_silver_lower.json

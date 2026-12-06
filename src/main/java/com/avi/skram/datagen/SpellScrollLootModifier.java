@@ -1,7 +1,8 @@
-package com.avi.skram.loot;
+package com.avi.skram.datagen;
 
 import com.avi.skram.item.SkramItems;
-import com.avi.skram.utils.MathUtils;
+import com.avi.skram.item.SpellNameDataComponent;
+import com.avi.skram.magic.spells.Spells;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
@@ -15,19 +16,20 @@ import org.jspecify.annotations.NonNull;
 
 import java.util.Optional;
 
-public class RandomRecordLootModifier extends LootModifier {
+public class SpellScrollLootModifier extends LootModifier {
 
-  public static final MapCodec<RandomRecordLootModifier> CODEC = RecordCodecBuilder.mapCodec(inst ->
-    LootModifier.codecStart(inst).apply(inst, RandomRecordLootModifier::new)
+  public static final MapCodec<SpellScrollLootModifier> CODEC = RecordCodecBuilder.mapCodec(inst ->
+    LootModifier.codecStart(inst).apply(inst, SpellScrollLootModifier::new)
   );
 
-  public RandomRecordLootModifier(Optional<Holder<LootItemCondition>> condition, int priority) {
+  public SpellScrollLootModifier(Optional<Holder<LootItemCondition>> condition, int priority) {
     super(condition, priority);
   }
 
   @Override
   protected @NonNull ObjectArrayList<ItemStack> doApply(@NonNull ObjectArrayList<ItemStack> generatedLoot, @NonNull LootContext context) {
-    ItemStack stack = new ItemStack(SkramItems.ALL_RECORDS.get(MathUtils.RANDOM.nextInt(SkramItems.ALL_RECORDS.size())).get());
+    ItemStack stack = new ItemStack(SkramItems.SPELL_SCROLL.get(), 1);
+    stack.set(SkramItems.SPELL_NAME_DATA_COMPONENT.get(), new SpellNameDataComponent(Spells.getRandomSpellName()));
     generatedLoot.add(stack);
 
     return generatedLoot;

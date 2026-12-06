@@ -1,4 +1,4 @@
-package com.avi.skram.loot;
+package com.avi.skram.datagen;
 
 import com.avi.skram.Skram;
 import com.avi.skram.advancements.SkramAdvancements;

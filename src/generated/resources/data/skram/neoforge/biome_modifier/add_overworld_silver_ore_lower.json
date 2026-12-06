@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#minecraft:is_overworld",
+  "features": "skram:ore_silver_lower",
+  "step": "underground_ores"
+}

@@ -1,4 +1,4 @@
-package com.avi.skram.loot;
+package com.avi.skram.datagen;
 
 import com.avi.skram.entity.SkramEntities;
 import net.minecraft.data.loot.EntityLootSubProvider;
