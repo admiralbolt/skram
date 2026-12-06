@@ -1,6 +1,12 @@
-// 26.3	2026-12-05T21:21:43.286378	skram-global/Tags for minecraft:block mod id skram
+// 26.3	2026-12-05T23:16:19.997382	skram-global/Tags for minecraft:block mod id skram
 4b732f4b7f56d2ed884d379295826dc5a26f46d8 data/minecraft/tags/block/beacon_base_blocks.json
+4285f13df2ea628132bfd71c4f8a6b09109ef522 data/minecraft/tags/block/incorrect_for_copper_tool.json
+4285f13df2ea628132bfd71c4f8a6b09109ef522 data/minecraft/tags/block/incorrect_for_diamond_tool.json
+4285f13df2ea628132bfd71c4f8a6b09109ef522 data/minecraft/tags/block/incorrect_for_gold_tool.json
+4285f13df2ea628132bfd71c4f8a6b09109ef522 data/minecraft/tags/block/incorrect_for_iron_tool.json
+4285f13df2ea628132bfd71c4f8a6b09109ef522 data/minecraft/tags/block/incorrect_for_stone_tool.json
+4285f13df2ea628132bfd71c4f8a6b09109ef522 data/minecraft/tags/block/incorrect_for_wooden_tool.json
 bf076b10da254291111715bc5719a9aee14ea536 data/minecraft/tags/block/mineable/pickaxe.json
-e11932f62ae1c180bf4e6463967baed1df681b3e data/minecraft/tags/block/needs_diamond_tool.json
+65c2772c767c6b5b3dc25525a9267202bf0385ed data/minecraft/tags/block/needs_diamond_tool.json
 6eff1b4a22b6f064e390527dd7eb9a17ef6d847e data/minecraft/tags/block/needs_iron_tool.json
 b2b53304536950f37c841b5ffc119f47f271ceb6 data/minecraft/tags/block/ores.json

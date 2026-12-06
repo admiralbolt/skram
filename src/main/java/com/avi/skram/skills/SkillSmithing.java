@@ -1,5 +1,6 @@
 package com.avi.skram.skills;
 
+import com.avi.skram.item.SkramItems;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.entity.player.Player;
@@ -45,10 +46,12 @@ public class SkillSmithing extends Skill {
     XP_MAP = new HashMap<>();
 
     // Ingots.
+    XP_MAP.put(SkramItems.ASTRALITE_INGOT.get(), 800);
     XP_MAP.put(Items.COPPER_INGOT, 200);
+    XP_MAP.put(SkramItems.CORRUNDUM_INGOT.get(), 400);
     XP_MAP.put(Items.IRON_INGOT, 240);
     XP_MAP.put(Items.GOLD_INGOT, 340);
-    XP_MAP.put(Items.NETHERITE_SCRAP, 480);
+    XP_MAP.put(Items.NETHERITE_SCRAP, 520);
 
     // Nuggets, from smelting things down.
     XP_MAP.put(Items.COPPER_NUGGET, 40);

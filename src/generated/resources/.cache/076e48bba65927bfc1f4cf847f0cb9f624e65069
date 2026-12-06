@@ -1,4 +1,4 @@
-// 26.3	2026-12-05T23:08:18.315841	skram-global/Registries for skram_add_registries
+// 26.3	2026-12-05T23:11:28.854771	skram-global/Registries for skram_add_registries
 0ff2b88eb283f106732c094ea087b6836dd22dc5 data/skram/neoforge/biome_modifier/add_end_astralite_ore.json
 5c5ff9ef62fe0c832faed3f920f37206941a7d98 data/skram/neoforge/biome_modifier/add_nether_corrundum_ore.json
 504d1f4a59ce471706bb3a2a472480dc86d7bfbd data/skram/neoforge/biome_modifier/add_overworld_silver_ore.json
@@ -6,7 +6,7 @@ a18af04712670965425d79d04b866a8b61265f17 data/skram/neoforge/biome_modifier/add_
 359a4f444777bcda91b6246ece01dd5b17e87730 data/skram/worldgen/feature/end_astralite_ore.json
 3c1c116fd62d95d58c3f525a62f826fbb8c5b6fc data/skram/worldgen/feature/nether_corrundum_ore.json
 40df7e368744cb6d39d0143fee1bd1568ad70a98 data/skram/worldgen/feature/overworld_silver_ore.json
-37ec3608a68621ba0ad593435362a0c1a1b1d4fc data/skram/worldgen/placed_feature/ore_astralite.json
+528470e4aa1898f93930f358ef0338a5dde4232c data/skram/worldgen/placed_feature/ore_astralite.json
 db3b5a0cb7fb97b9decc30bca516e8bbd7417cb3 data/skram/worldgen/placed_feature/ore_corrundum.json
 84c4d24103ccf5af8f47f4d637fd795a49609606 data/skram/worldgen/placed_feature/ore_silver.json
 c5e8bdfb9055c2aadc84cb044ba9a25fcc3eb59c data/skram/worldgen/placed_feature/ore_silver_lower.json

@@ -1,5 +1,6 @@
 package com.avi.skram.skills;
 
+import com.avi.skram.blocks.SkramBlocks;
 import com.avi.skram.utils.MathUtils;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.network.codec.StreamCodec;
@@ -47,6 +48,7 @@ public class SkillMining extends Skill {
 
     XP_MAP.put(Blocks.ANCIENT_DEBRIS, 1000);
     XP_MAP.put(Blocks.ANDESITE, 50);
+    XP_MAP.put(SkramBlocks.ASTRALITE_ORE.get(), 1500);
     XP_MAP.put(Blocks.BASALT, 60);
     XP_MAP.put(Blocks.BLACKSTONE, 60);
     XP_MAP.put(Blocks.CALCITE, 50);
@@ -54,6 +56,7 @@ public class SkillMining extends Skill {
     XP_MAP.put(Blocks.COAL_ORE, 200);
     XP_MAP.put(Blocks.COBBLESTONE, 40);
     XP_MAP.put(Blocks.COPPER_ORE, 280);
+    XP_MAP.put(SkramBlocks.CORRUNDUM_ORE.get(), 750);
     XP_MAP.put(Blocks.CRYING_OBSIDIAN, 2000);
     XP_MAP.put(Blocks.DEEPSLATE, 60);
     XP_MAP.put(Blocks.DEEPSLATE_COAL_ORE, 280);
