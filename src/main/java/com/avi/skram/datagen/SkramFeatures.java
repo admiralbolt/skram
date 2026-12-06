@@ -42,10 +42,10 @@ public class SkramFeatures {
     ), 9));
     context.register(CORRUNDUM_ORE_KEY, new OreFeature(List.of(
       BlockReplacement.replace(NETHER_ORE, SkramBlocks.CORRUNDUM_ORE.get().defaultBlockState())
-    ), 3));
+    ), 4));
     context.register(ASTRALITE_ORE_KEY, new OreFeature(List.of(
       BlockReplacement.replace(END_ORE, SkramBlocks.ASTRALITE_ORE.get().defaultBlockState())
-    ), 1));
+    ), 3));
   }
 
   public static ResourceKey<Feature> registerKey(String name) {

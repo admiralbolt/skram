@@ -29,7 +29,7 @@ public class SkramPlacedFeatures {
     PlacementUtils.register(context, ORE_SILVER, oreSilver, commonOrePlacement(4, HeightRangePlacement.triangle(VerticalAnchor.absolute(-64), VerticalAnchor.absolute(32))));
     PlacementUtils.register(context, ORE_SILVER_LOWER, oreSilver, orePlacement(CountPlacement.of(UniformInt.of(0, 1)), HeightRangePlacement.uniform(VerticalAnchor.absolute(-64), VerticalAnchor.absolute(-48))));
     Holder<Feature> oreCorrundum = configuredFeatures.getOrThrow(SkramFeatures.CORRUNDUM_ORE_KEY);
-    PlacementUtils.register(context, ORE_CORRUNDUM, oreCorrundum, commonOrePlacement(10, PlacementUtils.RANGE_10_10));
+    PlacementUtils.register(context, ORE_CORRUNDUM, oreCorrundum, commonOrePlacement(12, PlacementUtils.RANGE_10_10));
     Holder<Feature> oreAstralite = configuredFeatures.getOrThrow(SkramFeatures.ASTRALITE_ORE_KEY);
     PlacementUtils.register(context, ORE_ASTRALITE, oreAstralite, commonOrePlacement(2, HeightRangePlacement.uniform(VerticalAnchor.absolute(0), VerticalAnchor.absolute(70))));
   }

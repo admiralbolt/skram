@@ -53,7 +53,7 @@ public class SkramBiomeModifiers {
       ADD_END_ASTRALITE_ORE, new BiomeModifiers.AddFeaturesBiomeModifier(
         biomes.getOrThrow(BiomeTags.IS_END),
         HolderSet.direct(placedFeatures.getOrThrow(SkramPlacedFeatures.ORE_ASTRALITE)),
-        GenerationStep.Decoration.SURFACE_STRUCTURES
+        GenerationStep.Decoration.UNDERGROUND_DECORATION
       )
     );
   }
