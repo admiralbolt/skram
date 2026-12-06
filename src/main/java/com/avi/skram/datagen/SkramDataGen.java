@@ -2,6 +2,7 @@ package com.avi.skram.datagen;
 
 import com.avi.skram.Skram;
 import com.avi.skram.blocks.SkramBlockTagsProvider;
+import com.avi.skram.item.SkramItemTagsProvider;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.RegistrySetBuilder;
 import net.minecraft.core.registries.Registries;
@@ -41,6 +42,10 @@ public class SkramDataGen {
       event.getGenerator().getPackOutput(),
       event.getWorldLookupProvider(),
       Skram.MODID
+    ));
+    event.addProvider(new SkramItemTagsProvider(
+      event.getGenerator().getPackOutput(),
+      event.getWorldLookupProvider()
     ));
     event.addProvider(DatapackBuiltinEntriesProvider.forWorldLayer(
       event.getGenerator().getPackOutput(),
