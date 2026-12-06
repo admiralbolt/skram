@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_transmute",
+  "category": "equipment",
+  "group": "astralite_boots_upgrade",
+  "input": "minecraft:netherite_boots",
+  "material": "skram:astralite_ingot",
+  "material_count": 8,
+  "add_material_count_to_result": false,
+  "result": {
+    "id": "skram:astralite_boots"
+  }
+}
