@@ -2,6 +2,8 @@ package com.avi.skram.datagen;
 
 import com.avi.skram.Skram;
 import com.avi.skram.advancements.SkramAdvancements;
+import com.avi.skram.blocks.SkramBlocks;
+import com.avi.skram.item.SkramItems;
 import com.google.common.collect.ImmutableMap;
 import com.mojang.datafixers.util.Pair;
 import net.minecraft.advancements.Advancement;
@@ -56,6 +58,9 @@ public class SkramRecipeProvider extends RecipeProvider {
       .put(Items.CHAINMAIL_CHESTPLATE, Pair.of(Items.IRON_NUGGET, 15))
       .put(Items.CHAINMAIL_LEGGINGS, Pair.of(Items.IRON_NUGGET, 12))
       .put(Items.CHAINMAIL_BOOTS, Pair.of(Items.IRON_NUGGET, 6))
+      .put(SkramItems.RAW_SILVER.get(), Pair.of(SkramItems.SILVER_INGOT.get(), 1))
+      .put(SkramBlocks.SILVER_ORE.asItem(), Pair.of(SkramItems.SILVER_INGOT.get(), 1))
+      .put(SkramBlocks.DEEPSLATE_SILVER_ORE.asItem(),  Pair.of(SkramItems.SILVER_INGOT.get(), 1))
       .build();
 
     for (Map.Entry<Item, Pair<Item, Integer>> entry : SMELTING_RECIPES.entrySet()) {

@@ -1,4 +1,5 @@
-// 26.3	2026-12-05T11:16:12.496962	skram-global/Tags for minecraft:block mod id skram
-bc029eaf90662278ceb9dfa0da096efca47238ad data/minecraft/tags/block/mineable/pickaxe.json
-43280821768b6a2a35b142d81fbfa1ac118d45b4 data/minecraft/tags/block/needs_iron_tool.json
+// 26.3	2026-12-05T20:05:40.445244	skram-global/Tags for minecraft:block mod id skram
+33e57feda7c2bc99dc30cc04ef9f12aaedbc01c5 data/minecraft/tags/block/beacon_base_blocks.json
+e463062334b7cf5baa001531027fd76ec9d2fc72 data/minecraft/tags/block/mineable/pickaxe.json
+6eff1b4a22b6f064e390527dd7eb9a17ef6d847e data/minecraft/tags/block/needs_iron_tool.json
 43280821768b6a2a35b142d81fbfa1ac118d45b4 data/minecraft/tags/block/ores.json

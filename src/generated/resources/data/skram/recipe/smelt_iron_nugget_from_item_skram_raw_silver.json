@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "cookingtime": 200,
+  "experience": 0.1,
+  "ingredient": "skram:raw_silver",
+  "result": {
+    "id": "skram:silver_ingot"
+  }
+}

@@ -23,7 +23,8 @@ public class SkramBlockLoot extends BlockLootSubProvider {
       SkramBlocks.GIGA_CHEST.get(),
       SkramBlocks.RAW_SILVER_BLOCK.get(),
       SkramBlocks.SILVER_ORE.get(),
-      SkramBlocks.DEEPSLATE_SILVER_ORE.get()
+      SkramBlocks.DEEPSLATE_SILVER_ORE.get(),
+      SkramBlocks.SILVER_BLOCK.get()
     );
   }
 
@@ -32,6 +33,7 @@ public class SkramBlockLoot extends BlockLootSubProvider {
     this.dropSelf(SkramBlocks.MEGA_CHEST.get());
     this.dropSelf(SkramBlocks.GIGA_CHEST.get());
     this.dropSelf(SkramBlocks.RAW_SILVER_BLOCK.get());
+    this.dropSelf(SkramBlocks.SILVER_BLOCK.get());
     this.add(SkramBlocks.SILVER_ORE.get(), block -> this.createOreDrop(block, SkramItems.RAW_SILVER.get()));
     this.add(SkramBlocks.DEEPSLATE_SILVER_ORE.get(), block -> this.createOreDrop(block, SkramItems.RAW_SILVER.get()));
   }

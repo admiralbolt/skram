@@ -104,6 +104,7 @@ public class SkramItems {
   public static DeferredItem<Item> LOOTING_BAG;
   public static DeferredItem<Item> MEGA_BUNDLE;
   public static DeferredItem<Item> RAW_SILVER;
+  public static DeferredItem<Item> SILVER_INGOT;
   public static DeferredItem<Item> SPELL_SCROLL;
   public static final List<String> BUNDLE_COLORS = List.of(
     "white", "blue", "brown", "light_blue", "pink", "purple", "orange", "cyan",
@@ -226,7 +227,8 @@ public class SkramItems {
       )
     );
 
-    RAW_SILVER = Skram.ITEMS.registerSimpleItem("raw_silver");
+    RAW_SILVER = registerSimple("raw_silver");
+    SILVER_INGOT = registerSimple("silver_ingot");
 
     registerColoredBundles(MegaBundle.NAME, MegaBundle.MAX_CAPACITY, Rarity.UNCOMMON);
     registerColoredBundles(GigaBundle.NAME, GigaBundle.MAX_CAPACITY, Rarity.RARE);
@@ -386,6 +388,12 @@ public class SkramItems {
     DeferredItem<Item> item = Skram.ITEMS.register(name, registryName -> new SpawnEggItem(new Item.Properties().spawnEgg(entityType.get()).setId(ResourceKey.create(Registries.ITEM, registryName))));
     ALL_SPAWN_EGGS.add(item);
     return item;
+  }
+
+  public static DeferredItem<Item> registerSimple(String name) {
+    DeferredItem<Item> holder = Skram.ITEMS.registerSimpleItem(name);
+    ADD_TO_CREATIVE_TAB.add(holder);
+    return holder;
   }
 
 }

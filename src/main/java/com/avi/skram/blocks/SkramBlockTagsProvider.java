@@ -19,9 +19,11 @@ public class SkramBlockTagsProvider extends BlockTagsProvider {
     this.tag(BlockTags.MINEABLE_WITH_PICKAXE).add(SkramBlocks.RAW_SILVER_BLOCK.key());
     this.tag(BlockTags.MINEABLE_WITH_PICKAXE).add(SkramBlocks.SILVER_ORE.key());
     this.tag(BlockTags.MINEABLE_WITH_PICKAXE).add(SkramBlocks.DEEPSLATE_SILVER_ORE.key());
+    this.tag(BlockTags.MINEABLE_WITH_PICKAXE).add(SkramBlocks.SILVER_BLOCK.key());
     this.tag(BlockTags.NEEDS_IRON_TOOL).add(SkramBlocks.SILVER_ORE.key());
     this.tag(BlockTags.NEEDS_IRON_TOOL).add(SkramBlocks.DEEPSLATE_SILVER_ORE.key());
-
+    this.tag(BlockTags.NEEDS_IRON_TOOL).add(SkramBlocks.SILVER_BLOCK.key());
+    this.tag(BlockTags.BEACON_BASE_BLOCKS).add(SkramBlocks.SILVER_BLOCK.key());
     this.tag(BlockTags.ORES).add(SkramBlocks.SILVER_ORE.key());
     this.tag(BlockTags.ORES).add(SkramBlocks.DEEPSLATE_SILVER_ORE.key());
   }

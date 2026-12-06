@@ -2,6 +2,7 @@
   "values": [
     "skram:raw_silver_block",
     "skram:silver_ore",
-    "skram:deepslate_silver_ore"
+    "skram:deepslate_silver_ore",
+    "skram:silver_block"
   ]
 }

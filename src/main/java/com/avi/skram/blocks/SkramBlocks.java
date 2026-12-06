@@ -4,18 +4,18 @@ import com.avi.skram.Skram;
 import com.avi.skram.blocks.entity.GigaChestBlockEntity;
 import com.avi.skram.blocks.entity.MegaChestBlockEntity;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.references.BlockItemIds;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.valueproviders.ConstantInt;
 import net.minecraft.util.valueproviders.UniformInt;
-import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.DropExperienceBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
 import net.neoforged.neoforge.registries.DeferredBlock;
-import net.neoforged.neoforge.registries.DeferredItem;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -30,6 +30,7 @@ public class SkramBlocks {
   public static DeferredBlock<DropExperienceBlock> RAW_SILVER_BLOCK;
   public static DeferredBlock<DropExperienceBlock> SILVER_ORE;
   public static DeferredBlock<DropExperienceBlock> DEEPSLATE_SILVER_ORE;
+  public static DeferredBlock<Block> SILVER_BLOCK;
 
   public static Supplier<BlockEntityType<GigaChestBlockEntity>> GIGA_CHEST_BLOCK_ENTITY;
   public static Supplier<BlockEntityType<MegaChestBlockEntity>> MEGA_CHEST_BLOCK_ENTITY;
@@ -94,6 +95,19 @@ public class SkramBlocks {
       )
     );
     registerItemAndCreative(DEEPSLATE_SILVER_ORE);
+
+    SILVER_BLOCK = Skram.BLOCKS.register(
+      "silver_block", registryName -> new DropExperienceBlock(
+        ConstantInt.of(0),
+        BlockBehaviour.Properties.of()
+          .mapColor(MapColor.METAL)
+          .instrument(NoteBlockInstrument.CHIME)
+          .requiresCorrectToolForDrops()
+          .setId(ResourceKey.create(Registries.BLOCK, registryName))
+          .strength(3.0F, 6.0F)
+          .sound(SoundType.METAL)
+      ));
+    registerItemAndCreative(SILVER_BLOCK);
   }
 
   public static void registerItemAndCreative(DeferredBlock<? extends Block> holder) {
