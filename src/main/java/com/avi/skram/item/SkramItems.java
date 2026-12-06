@@ -146,10 +146,13 @@ public class SkramItems {
   public static DeferredItem<Item> ASTRALITE_PICKAXE;
 
   public static DeferredItem<Item> ASTRALITE_SWORD;
+  public static DeferredItem<Item> ASTRALITE_SPEAR;
   public static DeferredItem<Item> ASTRALITE_HELMET;
   public static DeferredItem<Item> ASTRALITE_CHEST;
   public static DeferredItem<Item> ASTRALITE_LEGGINGS;
   public static DeferredItem<Item> ASTRALITE_BOOTS;
+  public static DeferredItem<Item> ASTRALITE_NAUTILUS_ARMOR;
+  public static DeferredItem<Item> ASTRALITE_HORSE_ARMOR;
 
   // Curios!
   public static DeferredItem<Item> MANA_EARRINGS;
@@ -281,20 +284,26 @@ public class SkramItems {
     ASTRALITE_SHOVEL = Skram.ITEMS.registerItem("astralite_shovel", properties -> new Item(properties.shovel(ASTRALITE_MATERIAL, -4.0f, 0.0f).fireResistant()));
     ASTRALITE_PICKAXE = Skram.ITEMS.registerItem("astralite_pickaxe", properties -> new Item(properties.pickaxe(ASTRALITE_MATERIAL, -4.0f, 0.0f).fireResistant()));
     ASTRALITE_SWORD = Skram.ITEMS.registerItem("astralite_sword", properties -> new Item(properties.sword(ASTRALITE_MATERIAL, -3.0f, -2.4f).fireResistant()));
+    ASTRALITE_SPEAR = Skram.ITEMS.registerItem("astralite_spear", properties -> new Item(properties.spear(ASTRALITE_MATERIAL, 1.3F, 1.3F, 0.3F, 2F, 8.0F, 5.0F, 5.1F, 7F, 4.6F).fireResistant()));
     ASTRALITE_HELMET = Skram.ITEMS.registerItem("astralite_helmet", properties -> new Item(properties.humanoidArmor(ASTRALITE_ARMOR_MATERIAL, ArmorType.HELMET).fireResistant()));
     ASTRALITE_CHEST = Skram.ITEMS.registerItem("astralite_chest", properties -> new Item(properties.humanoidArmor(ASTRALITE_ARMOR_MATERIAL, ArmorType.CHESTPLATE).fireResistant()));
     ASTRALITE_LEGGINGS = Skram.ITEMS.registerItem("astralite_leggings", properties -> new Item(properties.humanoidArmor(ASTRALITE_ARMOR_MATERIAL, ArmorType.LEGGINGS).fireResistant()));
     ASTRALITE_BOOTS = Skram.ITEMS.registerItem("astralite_boots", properties -> new Item(properties.humanoidArmor(ASTRALITE_ARMOR_MATERIAL, ArmorType.BOOTS).fireResistant()));
+    ASTRALITE_NAUTILUS_ARMOR = Skram.ITEMS.registerItem("astralite_nautilus_armor", properties -> new Item(properties.nautilusArmor(ASTRALITE_ARMOR_MATERIAL).fireResistant()));
+    ASTRALITE_HORSE_ARMOR = Skram.ITEMS.registerItem("astralite_horse_armor", properties -> new Item(properties.horseArmor(ASTRALITE_ARMOR_MATERIAL).fireResistant()));
 
     ADD_TO_CREATIVE_TAB.add(ASTRALITE_AXE);
     ADD_TO_CREATIVE_TAB.add(ASTRALITE_HOE);
     ADD_TO_CREATIVE_TAB.add(ASTRALITE_SHOVEL);
     ADD_TO_CREATIVE_TAB.add(ASTRALITE_PICKAXE);
     ADD_TO_CREATIVE_TAB.add(ASTRALITE_SWORD);
+    ADD_TO_CREATIVE_TAB.add(ASTRALITE_SPEAR);
     ADD_TO_CREATIVE_TAB.add(ASTRALITE_HELMET);
     ADD_TO_CREATIVE_TAB.add(ASTRALITE_CHEST);
     ADD_TO_CREATIVE_TAB.add(ASTRALITE_LEGGINGS);
     ADD_TO_CREATIVE_TAB.add(ASTRALITE_BOOTS);
+    ADD_TO_CREATIVE_TAB.add(ASTRALITE_NAUTILUS_ARMOR);
+    ADD_TO_CREATIVE_TAB.add(ASTRALITE_HORSE_ARMOR);
 
     MANA_EARRINGS = Skram.ITEMS.register(ManaEarrings.NAME,
     registryName -> new ManaEarrings(

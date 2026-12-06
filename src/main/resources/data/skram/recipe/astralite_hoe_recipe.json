@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###",
+    "#Z#",
+    "###"
+  ],
+  "key": {
+    "#": "skram:astralite_ingot",
+    "Z": "minecraft:netherite_hoe"
+  },
+  "result": {
+    "id": "skram:astralite_hoe"
+  }
+}

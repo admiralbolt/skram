@@ -299,6 +299,7 @@ public class Skills {
     if (itemID.contains("mace")) return 25;
     if (itemID.contains("trident")) return 20;
 
+    if (itemID.contains("astralite")) return 35;
     if (itemID.contains("netherite")) return 25;
     if (itemID.contains("diamond")) return 20;
     if (itemID.contains("neptunium")) return 20;
