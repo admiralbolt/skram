@@ -67,6 +67,7 @@ public class SkillMining extends Skill {
     XP_MAP.put(Blocks.DEEPSLATE_IRON_ORE, 500);
     XP_MAP.put(Blocks.DEEPSLATE_LAPIS_ORE, 560);
     XP_MAP.put(Blocks.DEEPSLATE_REDSTONE_ORE, 500);
+    XP_MAP.put(SkramBlocks.DEEPSLATE_SILVER_ORE.get(), 610);
     XP_MAP.put(Blocks.DIAMOND_ORE, 680);
     XP_MAP.put(Blocks.DIORITE, 50);
     XP_MAP.put(Blocks.DRIPSTONE_BLOCK, 60);
@@ -82,6 +83,7 @@ public class SkillMining extends Skill {
     XP_MAP.put(Blocks.OBSIDIAN, 260);
     XP_MAP.put(Blocks.REDSTONE_ORE, 360);
     XP_MAP.put(Blocks.SANDSTONE, 60);
+    XP_MAP.put(SkramBlocks.SILVER_ORE.get(), 450);
     XP_MAP.put(Blocks.STONE, 40);
     XP_MAP.put(Blocks.SULFUR, 50);
     XP_MAP.put(Blocks.TUFF, 60);

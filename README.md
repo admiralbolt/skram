@@ -18,13 +18,14 @@ Maybe board:
 * Silk Road: Athletics/Sailing/Mercantile -- some kind of trade between villages quest thing?
 * Tempered Edge: Smithing -- Weapons you craft have +1 damage?
 
-Version 1.0.7
+Version 1.1.0
 =============
 * Fixed display for Giga Bundles & Looting Bags.
 * Fixed descriptions for some of the new perks.
 * Fixed some requirements for perks requiring unobtainable items.
 * Conjure Supplies spell now gives water bottles instead of uncraftable potions.
 * Added spell favoriting! Favorite some spells then press & hold V to open and equip from your favorites!
+* Added 3 brand new ores & ingots: Silver, Corrundum, and Astralite.
 
 
 Version 1.0.6

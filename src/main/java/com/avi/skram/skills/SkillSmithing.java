@@ -52,6 +52,7 @@ public class SkillSmithing extends Skill {
     XP_MAP.put(Items.IRON_INGOT, 240);
     XP_MAP.put(Items.GOLD_INGOT, 340);
     XP_MAP.put(Items.NETHERITE_SCRAP, 520);
+    XP_MAP.put(SkramItems.SILVER_INGOT.get(), 350);
 
     // Nuggets, from smelting things down.
     XP_MAP.put(Items.COPPER_NUGGET, 40);
