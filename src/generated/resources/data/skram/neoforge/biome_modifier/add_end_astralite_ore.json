@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#minecraft:is_end",
+  "features": "skram:ore_astralite",
+  "step": "surface_structures"
+}

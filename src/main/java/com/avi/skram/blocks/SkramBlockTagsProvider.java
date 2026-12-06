@@ -26,5 +26,19 @@ public class SkramBlockTagsProvider extends BlockTagsProvider {
     this.tag(BlockTags.BEACON_BASE_BLOCKS).add(SkramBlocks.SILVER_BLOCK.key());
     this.tag(BlockTags.ORES).add(SkramBlocks.SILVER_ORE.key());
     this.tag(BlockTags.ORES).add(SkramBlocks.DEEPSLATE_SILVER_ORE.key());
+    this.tag(BlockTags.MINEABLE_WITH_PICKAXE).add(SkramBlocks.RAW_CORRUNDUM_BLOCK.key());
+    this.tag(BlockTags.MINEABLE_WITH_PICKAXE).add(SkramBlocks.CORRUNDUM_ORE.key());
+    this.tag(BlockTags.MINEABLE_WITH_PICKAXE).add(SkramBlocks.CORRUNDUM_BLOCK.key());
+    this.tag(BlockTags.NEEDS_DIAMOND_TOOL).add(SkramBlocks.CORRUNDUM_ORE.key());
+    this.tag(BlockTags.NEEDS_DIAMOND_TOOL).add(SkramBlocks.CORRUNDUM_BLOCK.key());
+    this.tag(BlockTags.BEACON_BASE_BLOCKS).add(SkramBlocks.CORRUNDUM_BLOCK.key());
+    this.tag(BlockTags.ORES).add(SkramBlocks.CORRUNDUM_ORE.key());
+    this.tag(BlockTags.MINEABLE_WITH_PICKAXE).add(SkramBlocks.RAW_ASTRALITE_BLOCK.key());
+    this.tag(BlockTags.MINEABLE_WITH_PICKAXE).add(SkramBlocks.ASTRALITE_ORE.key());
+    this.tag(BlockTags.MINEABLE_WITH_PICKAXE).add(SkramBlocks.ASTRALITE_BLOCK.key());
+    this.tag(BlockTags.NEEDS_DIAMOND_TOOL).add(SkramBlocks.ASTRALITE_ORE.key());
+    this.tag(BlockTags.NEEDS_DIAMOND_TOOL).add(SkramBlocks.ASTRALITE_BLOCK.key());
+    this.tag(BlockTags.BEACON_BASE_BLOCKS).add(SkramBlocks.ASTRALITE_BLOCK.key());
+    this.tag(BlockTags.ORES).add(SkramBlocks.ASTRALITE_ORE.key());
   }
 }

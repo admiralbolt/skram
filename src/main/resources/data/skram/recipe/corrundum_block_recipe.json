@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": "skram:corrundum_ingot"
+  },
+  "result": {
+    "id": "skram:corrundum_block"
+  }
+}

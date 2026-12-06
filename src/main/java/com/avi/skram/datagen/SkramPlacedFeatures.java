@@ -5,8 +5,6 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
-import net.minecraft.data.worldgen.features.OreFeatures;
-import net.minecraft.data.worldgen.placement.OrePlacements;
 import net.minecraft.data.worldgen.placement.PlacementUtils;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
@@ -21,13 +19,19 @@ public class SkramPlacedFeatures {
 
   public static final ResourceKey<PlacedFeature> ORE_SILVER = createKey("ore_silver");
   public static final ResourceKey<PlacedFeature> ORE_SILVER_LOWER = createKey("ore_silver_lower");
+  public static final ResourceKey<PlacedFeature> ORE_CORRUNDUM = createKey("ore_corrundum");
+  public static final ResourceKey<PlacedFeature> ORE_ASTRALITE = createKey("ore_astralite");
 
   public static void bootstrap(BootstrapContext<PlacedFeature> context) {
     HolderGetter<Feature> configuredFeatures = context.lookup(Registries.FEATURE);
-    Holder<Feature> oreSilver = configuredFeatures.getOrThrow(SkramFeatures.OVERWORLD_SILVER_ORE_KEY);
+    Holder<Feature> oreSilver = configuredFeatures.getOrThrow(SkramFeatures.SILVER_ORE_KEY);
 
     PlacementUtils.register(context, ORE_SILVER, oreSilver, commonOrePlacement(4, HeightRangePlacement.triangle(VerticalAnchor.absolute(-64), VerticalAnchor.absolute(32))));
     PlacementUtils.register(context, ORE_SILVER_LOWER, oreSilver, orePlacement(CountPlacement.of(UniformInt.of(0, 1)), HeightRangePlacement.uniform(VerticalAnchor.absolute(-64), VerticalAnchor.absolute(-48))));
+    Holder<Feature> oreCorrundum = configuredFeatures.getOrThrow(SkramFeatures.CORRUNDUM_ORE_KEY);
+    PlacementUtils.register(context, ORE_CORRUNDUM, oreCorrundum, commonOrePlacement(10, PlacementUtils.RANGE_10_10));
+    Holder<Feature> oreAstralite = configuredFeatures.getOrThrow(SkramFeatures.ASTRALITE_ORE_KEY);
+    PlacementUtils.register(context, ORE_ASTRALITE, oreAstralite, commonOrePlacement(2, HeightRangePlacement.uniform(VerticalAnchor.absolute(0), VerticalAnchor.absolute(70))));
   }
 
   public static ResourceKey<PlacedFeature> createKey(String name) {

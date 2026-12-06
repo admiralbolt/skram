@@ -105,6 +105,10 @@ public class SkramItems {
   public static DeferredItem<Item> MEGA_BUNDLE;
   public static DeferredItem<Item> RAW_SILVER;
   public static DeferredItem<Item> SILVER_INGOT;
+  public static DeferredItem<Item> RAW_CORRUNDUM;
+  public static DeferredItem<Item> CORRUNDUM_INGOT;
+  public static DeferredItem<Item> RAW_ASTRALITE;
+  public static DeferredItem<Item> ASTRALITE_INGOT;
   public static DeferredItem<Item> SPELL_SCROLL;
   public static final List<String> BUNDLE_COLORS = List.of(
     "white", "blue", "brown", "light_blue", "pink", "purple", "orange", "cyan",
@@ -229,6 +233,10 @@ public class SkramItems {
 
     RAW_SILVER = registerSimple("raw_silver");
     SILVER_INGOT = registerSimple("silver_ingot");
+    RAW_CORRUNDUM = registerSimple("raw_corrundum");
+    CORRUNDUM_INGOT = registerSimple("corrundum_ingot");
+    RAW_ASTRALITE = registerSimple("raw_astralite");
+    ASTRALITE_INGOT = registerSimple("astralite_ingot");
 
     registerColoredBundles(MegaBundle.NAME, MegaBundle.MAX_CAPACITY, Rarity.UNCOMMON);
     registerColoredBundles(GigaBundle.NAME, GigaBundle.MAX_CAPACITY, Rarity.RARE);

@@ -1,7 +1,13 @@
-// 26.3	2026-12-05T20:05:40.444724	Registries for Reloadable (skram[3]): [skram]
+// 26.3	2026-12-05T21:21:43.285494	Registries for Reloadable (skram[3]): [skram]
+088030239e5a7e01087fe339eededc5c0334f320 data/skram/loot_table/blocks/astralite_block.json
+11ebc1a65c0ade6edef489faab0aa203a742ec98 data/skram/loot_table/blocks/astralite_ore.json
+23676825726d12ffb5d125c7e9feb6c7a2f3a36e data/skram/loot_table/blocks/corrundum_block.json
+2d41900e6294467912293887177482430aeb043d data/skram/loot_table/blocks/corrundum_ore.json
 b6902a5649506704c39d88fdd8c07cd8c3fa242b data/skram/loot_table/blocks/deepslate_silver_ore.json
 4c7f0e912ea8a4578d1493fd0d8e52c07ce05403 data/skram/loot_table/blocks/giga_chest.json
 39f7ad007a5140463cfc83176f5815252867e137 data/skram/loot_table/blocks/mega_chest.json
+8af56eb6b7c74a24190ea24410fed691b493c99d data/skram/loot_table/blocks/raw_astralite_block.json
+7f06287410f49ce450e0a35850fa0b74f917c784 data/skram/loot_table/blocks/raw_corrundum_block.json
 72b44e20ddf2d0946fe051ceec5ee2b9422be609 data/skram/loot_table/blocks/raw_silver_block.json
 19b89d2c0c62c69c6744b8cf6409e1a3485287c4 data/skram/loot_table/blocks/silver_block.json
 6c2afa6cf9eba9bd6b0f1355e8d1fee6dbd08e99 data/skram/loot_table/blocks/silver_ore.json

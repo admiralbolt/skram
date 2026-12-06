@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#minecraft:is_nether",
+  "features": "skram:ore_corrundum",
+  "step": "underground_decoration"
+}

@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "cookingtime": 200,
+  "experience": 0.1,
+  "ingredient": "skram:astralite_ore",
+  "result": {
+    "id": "skram:astralite_ingot"
+  }
+}

@@ -24,7 +24,13 @@ public class SkramBlockLoot extends BlockLootSubProvider {
       SkramBlocks.RAW_SILVER_BLOCK.get(),
       SkramBlocks.SILVER_ORE.get(),
       SkramBlocks.DEEPSLATE_SILVER_ORE.get(),
-      SkramBlocks.SILVER_BLOCK.get()
+      SkramBlocks.SILVER_BLOCK.get(),
+      SkramBlocks.RAW_CORRUNDUM_BLOCK.get(),
+      SkramBlocks.CORRUNDUM_ORE.get(),
+      SkramBlocks.CORRUNDUM_BLOCK.get(),
+      SkramBlocks.RAW_ASTRALITE_BLOCK.get(),
+      SkramBlocks.ASTRALITE_ORE.get(),
+      SkramBlocks.ASTRALITE_BLOCK.get()
     );
   }
 
@@ -36,5 +42,11 @@ public class SkramBlockLoot extends BlockLootSubProvider {
     this.dropSelf(SkramBlocks.SILVER_BLOCK.get());
     this.add(SkramBlocks.SILVER_ORE.get(), block -> this.createOreDrop(block, SkramItems.RAW_SILVER.get()));
     this.add(SkramBlocks.DEEPSLATE_SILVER_ORE.get(), block -> this.createOreDrop(block, SkramItems.RAW_SILVER.get()));
+    this.dropSelf(SkramBlocks.RAW_CORRUNDUM_BLOCK.get());
+    this.dropSelf(SkramBlocks.CORRUNDUM_BLOCK.get());
+    this.add(SkramBlocks.CORRUNDUM_ORE.get(), block -> this.createOreDrop(block, SkramItems.RAW_CORRUNDUM.get()));
+    this.dropSelf(SkramBlocks.RAW_ASTRALITE_BLOCK.get());
+    this.dropSelf(SkramBlocks.ASTRALITE_BLOCK.get());
+    this.add(SkramBlocks.ASTRALITE_ORE.get(), block -> this.createOreDrop(block, SkramItems.RAW_ASTRALITE.get()));
   }
 }

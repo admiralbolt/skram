@@ -3,6 +3,12 @@
     "skram:raw_silver_block",
     "skram:silver_ore",
     "skram:deepslate_silver_ore",
-    "skram:silver_block"
+    "skram:silver_block",
+    "skram:raw_corrundum_block",
+    "skram:corrundum_ore",
+    "skram:corrundum_block",
+    "skram:raw_astralite_block",
+    "skram:astralite_ore",
+    "skram:astralite_block"
   ]
 }

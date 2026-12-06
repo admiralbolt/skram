@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "cookingtime": 200,
+  "experience": 0.1,
+  "ingredient": "skram:corrundum_ore",
+  "result": {
+    "id": "skram:corrundum_ingot"
+  }
+}

@@ -31,6 +31,12 @@ public class SkramBlocks {
   public static DeferredBlock<DropExperienceBlock> SILVER_ORE;
   public static DeferredBlock<DropExperienceBlock> DEEPSLATE_SILVER_ORE;
   public static DeferredBlock<Block> SILVER_BLOCK;
+  public static DeferredBlock<DropExperienceBlock> RAW_CORRUNDUM_BLOCK;
+  public static DeferredBlock<DropExperienceBlock> CORRUNDUM_ORE;
+  public static DeferredBlock<Block> CORRUNDUM_BLOCK;
+  public static DeferredBlock<DropExperienceBlock> RAW_ASTRALITE_BLOCK;
+  public static DeferredBlock<DropExperienceBlock> ASTRALITE_ORE;
+  public static DeferredBlock<Block> ASTRALITE_BLOCK;
 
   public static Supplier<BlockEntityType<GigaChestBlockEntity>> GIGA_CHEST_BLOCK_ENTITY;
   public static Supplier<BlockEntityType<MegaChestBlockEntity>> MEGA_CHEST_BLOCK_ENTITY;
@@ -108,6 +114,82 @@ public class SkramBlocks {
           .sound(SoundType.METAL)
       ));
     registerItemAndCreative(SILVER_BLOCK);
+
+      RAW_CORRUNDUM_BLOCK = Skram.BLOCKS.register(
+        "raw_corrundum_block", registryName -> new DropExperienceBlock(
+          ConstantInt.of(0),
+          BlockBehaviour.Properties.of()
+            .mapColor(MapColor.STONE)
+            .requiresCorrectToolForDrops()
+            .strength(6.5f, 4.5f)
+            .setId(ResourceKey.create(Registries.BLOCK, registryName))
+        )
+      );
+      registerItemAndCreative(RAW_CORRUNDUM_BLOCK);
+
+      CORRUNDUM_ORE = Skram.BLOCKS.register(
+        "corrundum_ore", registryName -> new DropExperienceBlock(
+          UniformInt.of(1, 2),
+          BlockBehaviour.Properties.of()
+            .mapColor(MapColor.STONE)
+            .requiresCorrectToolForDrops()
+            .strength(3.0f, 3.5f)
+            .setId(ResourceKey.create(Registries.BLOCK, registryName))
+        )
+      );
+      registerItemAndCreative(CORRUNDUM_ORE);
+
+      CORRUNDUM_BLOCK = Skram.BLOCKS.register(
+        "corrundum_block", registryName -> new DropExperienceBlock(
+          ConstantInt.of(0),
+          BlockBehaviour.Properties.of()
+            .mapColor(MapColor.METAL)
+            .instrument(NoteBlockInstrument.CHIME)
+            .requiresCorrectToolForDrops()
+            .setId(ResourceKey.create(Registries.BLOCK, registryName))
+            .strength(3.0F, 6.0F)
+            .sound(SoundType.METAL)
+        )
+      );
+      registerItemAndCreative(CORRUNDUM_BLOCK);
+
+      RAW_ASTRALITE_BLOCK = Skram.BLOCKS.register(
+        "raw_astralite_block", registryName -> new DropExperienceBlock(
+          ConstantInt.of(0),
+          BlockBehaviour.Properties.of()
+            .mapColor(MapColor.STONE)
+            .requiresCorrectToolForDrops()
+            .strength(6.5f, 4.5f)
+            .setId(ResourceKey.create(Registries.BLOCK, registryName))
+        )
+      );
+      registerItemAndCreative(RAW_ASTRALITE_BLOCK);
+
+      ASTRALITE_ORE = Skram.BLOCKS.register(
+        "astralite_ore", registryName -> new DropExperienceBlock(
+          UniformInt.of(1, 2),
+          BlockBehaviour.Properties.of()
+            .mapColor(MapColor.STONE)
+            .requiresCorrectToolForDrops()
+            .strength(3.0f, 3.5f)
+            .setId(ResourceKey.create(Registries.BLOCK, registryName))
+        )
+      );
+      registerItemAndCreative(ASTRALITE_ORE);
+
+      ASTRALITE_BLOCK = Skram.BLOCKS.register(
+        "astralite_block", registryName -> new DropExperienceBlock(
+          ConstantInt.of(0),
+          BlockBehaviour.Properties.of()
+            .mapColor(MapColor.METAL)
+            .instrument(NoteBlockInstrument.CHIME)
+            .requiresCorrectToolForDrops()
+            .setId(ResourceKey.create(Registries.BLOCK, registryName))
+            .strength(3.0F, 6.0F)
+            .sound(SoundType.METAL)
+        )
+      );
+      registerItemAndCreative(ASTRALITE_BLOCK);
   }
 
   public static void registerItemAndCreative(DeferredBlock<? extends Block> holder) {

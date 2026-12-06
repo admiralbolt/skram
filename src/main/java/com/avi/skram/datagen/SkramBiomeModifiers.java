@@ -19,6 +19,8 @@ public class SkramBiomeModifiers {
 
   public static final ResourceKey<BiomeModifier> ADD_OVERWORLD_SILVER_ORE = registerKey("add_overworld_silver_ore");
   public static final ResourceKey<BiomeModifier> ADD_OVERWORLD_SILVER_ORE_LOWER = registerKey("add_overworld_silver_ore_lower");
+  public static final ResourceKey<BiomeModifier> ADD_NETHER_CORRUNDUM_ORE = registerKey("add_nether_corrundum_ore");
+  public static final ResourceKey<BiomeModifier> ADD_END_ASTRALITE_ORE = registerKey("add_end_astralite_ore");
 
   public static void bootstrap(BootstrapContext<BiomeModifier> context) {
     HolderGetter<PlacedFeature> placedFeatures = context.lookup(Registries.PLACED_FEATURE);
@@ -40,6 +42,20 @@ public class SkramBiomeModifiers {
       )
     );
 
+    context.register(
+      ADD_NETHER_CORRUNDUM_ORE, new BiomeModifiers.AddFeaturesBiomeModifier(
+        biomes.getOrThrow(BiomeTags.IS_NETHER),
+        HolderSet.direct(placedFeatures.getOrThrow(SkramPlacedFeatures.ORE_CORRUNDUM)),
+        GenerationStep.Decoration.UNDERGROUND_DECORATION
+      )
+    );
+    context.register(
+      ADD_END_ASTRALITE_ORE, new BiomeModifiers.AddFeaturesBiomeModifier(
+        biomes.getOrThrow(BiomeTags.IS_END),
+        HolderSet.direct(placedFeatures.getOrThrow(SkramPlacedFeatures.ORE_ASTRALITE)),
+        GenerationStep.Decoration.SURFACE_STRUCTURES
+      )
+    );
   }
 
   public static ResourceKey<BiomeModifier> registerKey(String name) {

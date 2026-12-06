@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": "skram:raw_astralite"
+  },
+  "result": {
+    "id": "skram:raw_astralite_block"
+  }
+}

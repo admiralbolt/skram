@@ -1,5 +1,7 @@
 {
   "values": [
-    "skram:silver_block"
+    "skram:silver_block",
+    "skram:corrundum_block",
+    "skram:astralite_block"
   ]
 }

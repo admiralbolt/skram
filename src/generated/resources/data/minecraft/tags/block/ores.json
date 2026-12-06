@@ -1,6 +1,8 @@
 {
   "values": [
     "skram:silver_ore",
-    "skram:deepslate_silver_ore"
+    "skram:deepslate_silver_ore",
+    "skram:corrundum_ore",
+    "skram:astralite_ore"
   ]
 }

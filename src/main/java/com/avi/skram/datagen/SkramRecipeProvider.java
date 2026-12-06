@@ -61,6 +61,10 @@ public class SkramRecipeProvider extends RecipeProvider {
       .put(SkramItems.RAW_SILVER.get(), Pair.of(SkramItems.SILVER_INGOT.get(), 1))
       .put(SkramBlocks.SILVER_ORE.asItem(), Pair.of(SkramItems.SILVER_INGOT.get(), 1))
       .put(SkramBlocks.DEEPSLATE_SILVER_ORE.asItem(),  Pair.of(SkramItems.SILVER_INGOT.get(), 1))
+      .put(SkramItems.RAW_CORRUNDUM.get(), Pair.of(SkramItems.CORRUNDUM_INGOT.get(), 1))
+      .put(SkramBlocks.CORRUNDUM_ORE.asItem(), Pair.of(SkramItems.CORRUNDUM_INGOT.get(), 1))
+      .put(SkramItems.RAW_ASTRALITE.get(), Pair.of(SkramItems.ASTRALITE_INGOT.get(), 1))
+      .put(SkramBlocks.ASTRALITE_ORE.asItem(), Pair.of(SkramItems.ASTRALITE_INGOT.get(), 1))
       .build();
 
     for (Map.Entry<Item, Pair<Item, Integer>> entry : SMELTING_RECIPES.entrySet()) {
@@ -74,7 +78,7 @@ public class SkramRecipeProvider extends RecipeProvider {
         200
       )
         .unlockedBy("has_item", has(pair.getFirst()))
-        .save(this.output, skramKey("smelt_iron_nugget_from_" + entry.getKey().getDescriptionId()));
+        .save(this.output, skramKey("smelt_" + entry.getValue().getFirst().getDescriptionId() + "_from_" + entry.getKey().getDescriptionId()));
 
       SimpleCookingRecipeBuilder.blasting(
           Ingredient.of(entry.getKey()),
@@ -174,22 +178,5 @@ public class SkramRecipeProvider extends RecipeProvider {
       .unlockedBy("has_item", has(Items.GOLDEN_PICKAXE))
       .save(this.output, minecraftKey("gold_nugget_from_blasting"));
   }
-
-
-//  public static MultiRegistryBootstrap create() {
-//    return new MultiRegistryBootstrap() {
-//      @Override
-//      public @NonNull Set<ResourceKey<? extends Registry<?>>> requestedRegistries() {
-//        // Return the registries we are adding entries to.
-//        return Set.of(Registries.RECIPE, Registries.ADVANCEMENT);
-//      }
-//
-//      @Override
-//      public void run(MultiRegistryBootstrap.@NonNull BootstrapGetter registries) {
-//        // Run the recipe provider.
-//        new SkramRecipeProvider(registries.get(Registries.RECIPE), registries.get(Registries.ADVANCEMENT)).buildRecipes();
-//      }
-//    };
-//  }
 
 }
