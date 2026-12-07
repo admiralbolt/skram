@@ -14,7 +14,11 @@ TODO
   * Stone of the Sea
   * Bezoar
   * Bezoar II
-  
+  * Ender Queen's Crown
+  * Blast Shield?
+  * Regal Pillow
+  * Steel Claws
+  * 
 * Magical machines (Corrundum / iron / redstone)
   * Slot Machine (costs emeralds to spin)
   * XP converter (converts xp levels -> random skill xp)
@@ -28,12 +32,20 @@ Maybe board:
 
 Version 1.1.0
 =============
+* Added new mods: Potion Rings Reforged, JEI.
 * Fixed display for Giga Bundles & Looting Bags.
 * Fixed descriptions for some of the new perks.
 * Fixed some requirements for perks requiring unobtainable items.
 * Conjure Supplies spell now gives water bottles instead of uncraftable potions.
 * Added spell favoriting! Favorite some spells then press & hold V to open and equip from your favorites!
 * Added 3 brand new ores & ingots: Silver, Corrundum, and Astralite.
+  * Silver ore is found in the overworld, and is used for making most jewellery items.
+  * Corrundum is found in the nether, and is used for making advanced redstone/magic machines.
+  * Astralite is found in the end, and is used for upgrading netherite equipment into a new higher tier, Astralite.
+* Added many curios to the game! Including:
+  * Mana Earrings
+  * Many Potion Rings!
+  * 
 
 
 Version 1.0.6

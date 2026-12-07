@@ -1,0 +1,17 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:never"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "X": "minecraft:bedrock"
+  },
+  "pattern": [
+    "X"
+  ],
+  "result": {
+    "id": "potionring:ring_of_darkness"
+  }
+}

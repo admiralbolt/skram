@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "rings",
+  "key": {
+    "#": "minecraft:sponge",
+    "G": "skram:glowing_gem",
+    "R": "potionring:potion_ring",
+    "S": "minecraft:tide_armor_trim_smithing_template"
+  },
+  "pattern": [
+    "S#G",
+    "#R#",
+    "G#G"
+  ],
+  "result": {
+    "id": "potionring:ring_of_water_breathing"
+  }
+}

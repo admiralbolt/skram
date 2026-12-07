@@ -86,6 +86,11 @@ Well, well, well.
 #[features.${mod_id}]
 #openGLVersion="[3.2,)"
 
+[[dependencies.${mod_id}]]
+  modId="potionring"
+  type = "required"
+  ordering = "AFTER"
+  side = "BOTH"
 
 [[mixins]]
 config = "skram.mixins.json"

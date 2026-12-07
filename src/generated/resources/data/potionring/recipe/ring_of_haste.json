@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "rings",
+  "key": {
+    "#": "minecraft:emerald_block",
+    "G": "skram:glowing_gem",
+    "R": "potionring:potion_ring",
+    "S": "skram:silver_ingot"
+  },
+  "pattern": [
+    "S#G",
+    "#R#",
+    "G#G"
+  ],
+  "result": {
+    "id": "potionring:ring_of_haste"
+  }
+}

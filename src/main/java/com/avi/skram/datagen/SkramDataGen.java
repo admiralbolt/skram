@@ -4,6 +4,8 @@ import com.avi.skram.Skram;
 import com.avi.skram.blocks.SkramBlockTagsProvider;
 import com.avi.skram.item.SkramItemTagsProvider;
 import com.mojang.serialization.MapCodec;
+import fr.samlegamer.potionring.PotionRing;
+import fr.samlegamer.potionring.PotionRingNeoForge;
 import net.minecraft.core.RegistrySetBuilder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.loot.LootTableProvider;
@@ -61,6 +63,7 @@ public class SkramDataGen {
     event.gatherFor(Skram.MODID).lootTable(new LootTableProvider.SubProviderEntry(SkramEntityLootProvider::new, LootContextParamSets.ENTITY));
     event.gatherFor(Skram.MODID).lootTable(new LootTableProvider.SubProviderEntry(SkramBlockLoot::new, LootContextParamSets.BLOCK));
     event.gatherFor(Skram.MODID).recipe(SkramRecipeProvider::new);
+    event.gatherFor(PotionRing.MODID).recipe(PotionRingRecipeOverrides::new);
   }
 
 }

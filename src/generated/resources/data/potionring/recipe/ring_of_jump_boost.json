@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "rings",
+  "key": {
+    "#": "minecraft:rabbit_foot",
+    "G": "skram:glowing_gem",
+    "R": "potionring:potion_ring",
+    "S": "minecraft:slime_block"
+  },
+  "pattern": [
+    "S#G",
+    "#R#",
+    "G#G"
+  ],
+  "result": {
+    "id": "potionring:ring_of_jump_boost"
+  }
+}

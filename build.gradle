@@ -35,6 +35,10 @@ repositories {
         }
     }
     maven {
+        name = "BlameJared"
+        url = "https://maven.blamejared.com/"
+    }
+    maven {
         url "https://cursemaven.com"
     }
     maven {
@@ -172,6 +176,12 @@ dependencies {
 
     implementation "curse.maven:better-archeology-835687:9099998"
     implementation "curse.maven:resourceful-config-714059:9086226"
+    implementation "curse.maven:potion-ring-reforged-531848:9498475"
+
+    // JEI.
+    compileOnly "mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"
+    compileOnly "mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}"
+    localRuntime "mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}"
 }
 
 // This block of code expands all declared replace properties in the specified resource targets.
