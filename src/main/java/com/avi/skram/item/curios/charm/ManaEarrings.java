@@ -22,6 +22,7 @@ public class ManaEarrings extends Item implements ICurioItem {
   public static String NAME = "mana_earrings";
 
   public static final Identifier MANA_EARRING_REGEN = Identifier.fromNamespaceAndPath(Skram.MODID, "mana_earring_regen");
+  public static final double REGEN_AMOUNT = 0.2;
 
   public ManaEarrings(Properties properties) {
     super(properties);
@@ -29,7 +30,7 @@ public class ManaEarrings extends Item implements ICurioItem {
 
   @Override
   public void appendHoverText(@NonNull ItemStack itemStack, @NonNull TooltipContext context, @NonNull TooltipDisplay display, @NonNull Consumer<Component> builder, @NonNull TooltipFlag tooltipFlag) {
-    builder.accept(Component.literal("Grants +0.25 Mana Regen."));
+    builder.accept(Component.literal("Grants +" + REGEN_AMOUNT + " Mana Regen."));
     super.appendHoverText(itemStack, context, display, builder, tooltipFlag);
   }
 
@@ -40,7 +41,7 @@ public class ManaEarrings extends Item implements ICurioItem {
     AttributeInstance manaRegen = attributes.getInstance(SkramMagic.MANA_REGENERATION);
     if (manaRegen == null) return;
 
-    manaRegen.addOrReplacePermanentModifier(new AttributeModifier(MANA_EARRING_REGEN, 0.25, AttributeModifier.Operation.ADD_VALUE));
+    manaRegen.addOrReplacePermanentModifier(new AttributeModifier(MANA_EARRING_REGEN, REGEN_AMOUNT, AttributeModifier.Operation.ADD_VALUE));
   }
 
   @Override

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "G G",
+    "S S",
+    "L L"
+  ],
+  "key": {
+    "G": "skram:glowing_ingot",
+    "S": "minecraft:string",
+    "L": "minecraft:lapis_lazuli"
+  },
+  "result": {
+    "id": "skram:mana_earrings"
+  }
+}

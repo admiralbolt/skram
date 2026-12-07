@@ -126,6 +126,8 @@ public class SkramItems {
   public static DeferredItem<Item> GIGA_CHEST_CORE;
   public static DeferredItem<Item> GIGA_BUNDLE;
   public static DeferredItem<Item> LOOTING_BAG;
+  public static DeferredItem<Item> GLOWING_INGOT;
+  public static DeferredItem<Item> GLOWING_GEM;
   public static DeferredItem<Item> MEGA_BUNDLE;
   public static DeferredItem<Item> RAW_SILVER;
   public static DeferredItem<Item> SILVER_INGOT;
@@ -274,6 +276,8 @@ public class SkramItems {
     CORRUNDUM_INGOT = registerSimple("corrundum_ingot");
     RAW_ASTRALITE = registerSimple("raw_astralite");
     ASTRALITE_INGOT = registerSimple("astralite_ingot");
+    GLOWING_INGOT = registerSimple("glowing_ingot");
+    GLOWING_GEM = registerSimple("glowing_gem");
 
     registerColoredBundles(MegaBundle.NAME, MegaBundle.MAX_CAPACITY, Rarity.UNCOMMON);
     registerColoredBundles(GigaBundle.NAME, GigaBundle.MAX_CAPACITY, Rarity.RARE);

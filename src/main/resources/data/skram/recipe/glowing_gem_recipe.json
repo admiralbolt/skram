@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GBG",
+    "BSB",
+    "GBG"
+  ],
+  "key": {
+    "S": "minecraft:diamond_block",
+    "B": "minecraft:blaze_powder",
+    "G": "skram:glowing_ingot"
+  },
+  "result": {
+    "id": "skram:glowing_gem"
+  }
+}

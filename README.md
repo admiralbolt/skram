@@ -4,19 +4,27 @@ TODO
 
 * Search feature
 * New entities.
-* Next level of gear after netherite.
 * New bosses.
 * New dimension.
 * Some new perks!
 * Potion Belt
-
+* Jewellery Recipes / Enchants / Drops? (Gold / silver / lapis / emerald / diamond)
+  * Wither Ring
+  * Wither Ring II
+  * Stone of the Sea
+  * Bezoar
+  * Bezoar II
+  
+* Magical machines (Corrundum / iron / redstone)
+  * Slot Machine (costs emeralds to spin)
+  * XP converter (converts xp levels -> random skill xp)
+  * Weapon Temperer (costs levels + materials to give permanent bonus to swords, spears, or axes).
+* Astralite stuff.
+* Add void damage to the end.
 
 Maybe board:
 
-* Tailwind: Spell that increases boating speed.
-* Farming gives XP?
 * Silk Road: Athletics/Sailing/Mercantile -- some kind of trade between villages quest thing?
-* Tempered Edge: Smithing -- Weapons you craft have +1 damage?
 
 Version 1.1.0
 =============
