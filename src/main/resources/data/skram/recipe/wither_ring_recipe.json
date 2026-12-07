@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "WCW",
+    "CGC",
+    "WCW"
+  ],
+  "key": {
+    "G": "skram:glowing_gem",
+    "C": "skram:corrundum_ingot",
+    "W": "reliquary:withered_rib"
+  },
+  "result": {
+    "id": "skram:wither_ring"
+  }
+}

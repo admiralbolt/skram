@@ -7,6 +7,7 @@ import com.avi.skram.client.SkramMagicClient;
 import com.avi.skram.commands.SkramCommands;
 import com.avi.skram.effect.FlankedEffect;
 import com.avi.skram.effect.HexedEffect;
+import com.avi.skram.item.SkramItems;
 import com.avi.skram.magic.SkramMagic;
 import com.avi.skram.magic.SpellCastingInfo;
 import com.avi.skram.misc.GenieEvent;
@@ -41,6 +42,7 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
 import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.network.registration.PayloadRegistrar;
+import top.theillusivec4.curios.api.CuriosApi;
 
 import java.util.function.Supplier;
 
@@ -290,6 +292,12 @@ public class EventHandler {
     if (event.getEffectInstance().getEffect() == MobEffects.SLOWNESS) {
       PerkFreedomOfMovement perk = player.getData(Perks.FREEDOM_OF_MOVEMENT);
       if (perk.isFullyEnabled()) {
+        event.setResult(MobEffectEvent.Applicable.Result.DO_NOT_APPLY);
+      }
+    }
+
+    if (event.getEffectInstance().getEffect() == MobEffects.WITHER) {
+      if (CuriosApi.getCuriosInventory(player).flatMap(inv -> inv.findFirstCurio(SkramItems.WITHER_RING.get())).isPresent()) {
         event.setResult(MobEffectEvent.Applicable.Result.DO_NOT_APPLY);
       }
     }

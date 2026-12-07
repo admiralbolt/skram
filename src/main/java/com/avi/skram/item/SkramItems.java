@@ -5,6 +5,7 @@ import com.avi.skram.audio.SkramSounds;
 import com.avi.skram.blocks.SkramBlockTags;
 import com.avi.skram.entity.SkramEntities;
 import com.avi.skram.item.curios.charm.ManaEarrings;
+import com.avi.skram.item.curios.ring.WitherRing;
 import com.google.common.collect.Maps;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.component.DataComponents;
@@ -158,6 +159,7 @@ public class SkramItems {
 
   // Curios!
   public static DeferredItem<Item> MANA_EARRINGS;
+  public static DeferredItem<Item> WITHER_RING;
 
   // Spawn Eggs.
   public static DeferredItem<Item> SPAWN_EGG_ENDER_CREEPER;
@@ -318,6 +320,16 @@ public class SkramItems {
       )
     );
     ADD_TO_CREATIVE_TAB.add(MANA_EARRINGS);
+
+    WITHER_RING = Skram.ITEMS.register(WitherRing.NAME,
+      registryName -> new WitherRing(
+        new Item.Properties()
+          .setId(ResourceKey.create(Registries.ITEM, registryName))
+          .stacksTo(1)
+          .rarity(Rarity.RARE)
+      )
+    );
+    ADD_TO_CREATIVE_TAB.add(WITHER_RING);
 
     SPELL_SCROLL = Skram.ITEMS.register(SpellScroll.NAME,
       registryName -> new SpellScroll(
