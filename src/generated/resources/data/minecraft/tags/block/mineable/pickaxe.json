@@ -9,6 +9,9 @@
     "skram:corrundum_block",
     "skram:raw_astralite_block",
     "skram:astralite_ore",
-    "skram:astralite_block"
+    "skram:ancient_lamp_fabricator",
+    "skram:astralite_block",
+    "skram:slot_machine",
+    "skram:ancient_lamp_fabricator"
   ]
 }

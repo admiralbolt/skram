@@ -1,10 +1,10 @@
 package com.avi.skram.blocks;
 
 import com.avi.skram.Skram;
+import com.avi.skram.blocks.entity.AncientLampFabricatorBlockEntity;
 import com.avi.skram.blocks.entity.GigaChestBlockEntity;
 import com.avi.skram.blocks.entity.MegaChestBlockEntity;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.references.BlockItemIds;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.valueproviders.ConstantInt;
 import net.minecraft.util.valueproviders.UniformInt;
@@ -28,6 +28,7 @@ public class SkramBlocks {
   public static DeferredBlock<GigaChestBlock> GIGA_CHEST;
   public static DeferredBlock<MegaChestBlock> MEGA_CHEST;
   public static DeferredBlock<SlotMachineBlock> SLOT_MACHINE;
+  public static DeferredBlock<AncientLampFabricatorBlock> ANCIENT_LAMP_FABRICATOR;
   public static DeferredBlock<DropExperienceBlock> RAW_SILVER_BLOCK;
   public static DeferredBlock<DropExperienceBlock> SILVER_ORE;
   public static DeferredBlock<DropExperienceBlock> DEEPSLATE_SILVER_ORE;
@@ -41,8 +42,22 @@ public class SkramBlocks {
 
   public static Supplier<BlockEntityType<GigaChestBlockEntity>> GIGA_CHEST_BLOCK_ENTITY;
   public static Supplier<BlockEntityType<MegaChestBlockEntity>> MEGA_CHEST_BLOCK_ENTITY;
+  public static Supplier<BlockEntityType<AncientLampFabricatorBlockEntity>> ANCIENT_LAMP_FABRICATOR_BLOCK_ENTITY;
 
   public static void registerBlocks() {
+    ANCIENT_LAMP_FABRICATOR = Skram.BLOCKS.register(
+      AncientLampFabricatorBlock.NAME,
+      registryName -> new AncientLampFabricatorBlock(
+        BlockBehaviour.Properties.of()
+          .mapColor(MapColor.METAL)
+          .requiresCorrectToolForDrops()
+          .strength(4.0F, 6.0F)
+          .sound(SoundType.METAL)
+          .setId(ResourceKey.create(Registries.BLOCK, registryName))
+      )
+    );
+    registerItemAndCreative(ANCIENT_LAMP_FABRICATOR);
+
     SLOT_MACHINE = Skram.BLOCKS.register(
       SlotMachineBlock.NAME,
       registryName -> new SlotMachineBlock(SlotMachineBlock.properties(ResourceKey.create(Registries.BLOCK, registryName)))
@@ -218,6 +233,14 @@ public class SkramBlocks {
         MegaChestBlockEntity::new,
         false,
         MEGA_CHEST.get()
+      )
+    );
+
+    ANCIENT_LAMP_FABRICATOR_BLOCK_ENTITY = Skram.BLOCK_ENTITY_TYPES.register(
+      AncientLampFabricatorBlockEntity.NAME, () -> new BlockEntityType<>(
+        AncientLampFabricatorBlockEntity::new,
+        false,
+        ANCIENT_LAMP_FABRICATOR.get()
       )
     );
   }

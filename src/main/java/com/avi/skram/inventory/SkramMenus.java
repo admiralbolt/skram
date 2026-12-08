@@ -20,6 +20,10 @@ public class SkramMenus {
     "mega_chest",
     () -> IMenuTypeExtension.create((containerId, inventory, data) -> new MegaChestMenu(containerId, inventory))
   );
+  public static final Supplier<MenuType<AncientLampFabricatorMenu>> ANCIENT_LAMP_FABRICATOR = MENUS.register(
+    "ancient_lamp_fabricator",
+    () -> IMenuTypeExtension.create((containerId, inventory, data) -> new AncientLampFabricatorMenu(containerId, inventory))
+  );
 
   public static void register(IEventBus modEventBus) {
     MENUS.register(modEventBus);

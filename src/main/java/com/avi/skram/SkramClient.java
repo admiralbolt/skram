@@ -2,6 +2,7 @@ package com.avi.skram;
 
 import com.avi.skram.client.SkramMagicClient;
 import com.avi.skram.client.screens.FavoriteSpellRadialScreen;
+import com.avi.skram.client.screens.AncientLampFabricatorScreen;
 import com.avi.skram.client.screens.GigaChestScreen;
 import com.avi.skram.client.screens.MegaChestScreen;
 import com.avi.skram.inventory.SkramMenus;
@@ -63,6 +64,7 @@ public class SkramClient {
   static void registerMenuScreens(RegisterMenuScreensEvent event) {
     event.register(SkramMenus.GIGA_CHEST.get(), GigaChestScreen::new);
     event.register(SkramMenus.MEGA_CHEST.get(), MegaChestScreen::new);
+    event.register(SkramMenus.ANCIENT_LAMP_FABRICATOR.get(), AncientLampFabricatorScreen::new);
   }
 
   @SubscribeEvent

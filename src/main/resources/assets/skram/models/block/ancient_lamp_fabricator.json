@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "skram:block/ancient_lamp_fabricator"
+  }
+}

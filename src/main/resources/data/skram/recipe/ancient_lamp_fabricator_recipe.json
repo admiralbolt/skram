@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "LGL",
+    "GCG",
+    "LGL"
+  ],
+  "key": {
+    "L": "minecraft:lapis_block",
+    "G": "skram:glowing_ingot",
+    "C": "skram:corrundum_block"
+  },
+  "result": {
+    "id": "skram:ancient_lamp_fabricator"
+  }
+}
