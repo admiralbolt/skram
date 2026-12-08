@@ -48,7 +48,8 @@ Version 1.1.0
   * Lightning Ring -- improves casting speed of all spells by 25%.
   * Many Potion Rings!
   * Ender Necklace -- Grants immunity to blindness, can't be targeted by endermen, and weakness to water.
-  
+  * Stone of the Sea -- Grants water breathing & dolphins grace. Gain resistance while in the water.
+
 
 
 Version 1.0.6

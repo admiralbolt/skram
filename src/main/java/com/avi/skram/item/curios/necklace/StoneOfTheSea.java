@@ -35,11 +35,14 @@ public class StoneOfTheSea extends Item implements ICurioItem {
     if (slotContext.entity().tickCount % 10 != 0) return;
     if (!MinecraftUtils.curioEquipped(slotContext.entity(), SkramItems.STONE_OF_THE_SEA.get())) return;
 
-    slotContext.entity().addEffect(new MobEffectInstance(MobEffects.WATER_BREATHING, 10, 0, false, true));
-    slotContext.entity().addEffect(new MobEffectInstance(MobEffects.DOLPHINS_GRACE, 10, 0, false, true));
+    int waterBreathingDuration = slotContext.entity().hasEffect(MobEffects.WATER_BREATHING) ? 11 : 20;
+    slotContext.entity().addEffect(new MobEffectInstance(MobEffects.WATER_BREATHING, waterBreathingDuration, 0, true, true));
+    int dolphinsGraceDuration = slotContext.entity().hasEffect(MobEffects.DOLPHINS_GRACE) ? 11 : 20;
+    slotContext.entity().addEffect(new MobEffectInstance(MobEffects.DOLPHINS_GRACE, dolphinsGraceDuration, 0, true, true));
 
     if (slotContext.entity().isInWater()) {
-      slotContext.entity().addEffect(new MobEffectInstance(MobEffects.RESISTANCE, 10, 0, false, true));
+      int resistanceDuration = slotContext.entity().hasEffect(MobEffects.RESISTANCE) ? 11 : 20;
+      slotContext.entity().addEffect(new MobEffectInstance(MobEffects.RESISTANCE, resistanceDuration, 0, true, true));
     }
   }
 }
