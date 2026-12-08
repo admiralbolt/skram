@@ -19,6 +19,7 @@ public final class BundleContents {
 
   public static int tryInsert(ItemStack bundle, ItemStack item, int maxCapacity) {
     if (bundle.isEmpty() || bundle.getCount() != 1 || item.isEmpty() || maxCapacity <= 0) return 0;
+    if (item.getItem() instanceof BundleItem) return 0;
     if (!net.minecraft.world.item.component.BundleContents.canItemBeInBundle(item)) return 0;
 
     net.minecraft.world.item.component.BundleContents initial = bundle.getOrDefault(

@@ -5,10 +5,11 @@ import com.google.common.collect.ImmutableMap;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 
 import java.util.List;
 import java.util.Map;
+
+import static fr.samlegamer.potionring.util.PRFunc.ringSearch;
 
 public class PerkSpaceJump extends Perk {
 
@@ -18,7 +19,9 @@ public class PerkSpaceJump extends Perk {
   public static final StreamCodec<ByteBuf, PerkSpaceJump> STREAM_CODEC = StreamCodec.ofMember(Perk::encode, PerkSpaceJump::new);
 
   public static List<ItemStack> getResearchCost() {
-    return List.of(new ItemStack(Items.GOLDEN_BOOTS, 24));
+    return List.of(
+      new ItemStack(ringSearch("ring_of_jump_boost"))
+    );
   }
 
   public PerkSpaceJump() {

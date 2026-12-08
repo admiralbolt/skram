@@ -32,8 +32,10 @@ Maybe board:
 
 Version 1.1.0
 =============
-* Added new mods: Potion Rings Reforged, JEI.
+* Added new mods: Potion Rings Reforged, JEI, Mutant Zombies.
+* Bigger bundles
 * Fixed display for Giga Bundles & Looting Bags.
+* Mega Bundles, Giga Bundles, & Looting Bags can no longer be placed inside each other.
 * Fixed descriptions for some of the new perks.
 * Fixed some requirements for perks requiring unobtainable items.
 * Conjure Supplies spell now gives water bottles instead of uncraftable potions.
@@ -43,12 +45,13 @@ Version 1.1.0
   * Corrundum is found in the nether, and is primarily used for making advanced redstone/magic machines.
   * Astralite is found in the end, and is used for upgrading netherite equipment into a new higher tier, Astralite.
 * Added many curios to the game! Including:
-  * Mana Earrings -- improves mana regeneration slightly.
+  * Mana Earrings -- Improves mana regeneration!
   * Mana Geode -- Increase max mana!
   * Health Geode -- Increase max health!
   * Gruesome Charm -- Increase damage dealt and taken!
-  * Wither Ring -- grants immunity to the wither status.
-  * Lightning Ring -- improves casting speed of all spells by 25%.
+  * Steel Claws -- Apply bleed on melee attacks!
+  * Wither Ring -- Grants immunity to the wither status.
+  * Lightning Ring -- Improves casting speed of all spells by 25%.
   * Many Potion Rings!
   * Ender Necklace -- Grants immunity to blindness, can't be targeted by endermen, and weakness to water.
   * Stone of the Sea -- Grants water breathing & dolphins grace. Gain resistance while in the water.

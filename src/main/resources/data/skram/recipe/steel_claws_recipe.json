@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " IG",
+    "IGL",
+    "GLJ"
+  ],
+  "key": {
+    "I": "minecraft:iron_block",
+    "G": "skram:glowing_ingot",
+    "L": "minecraft:leather",
+    "J": "skram:glowing_gem"
+  },
+  "result": {
+    "id": "skram:steel_claws"
+  }
+}

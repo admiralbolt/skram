@@ -14,6 +14,7 @@ import net.minecraft.world.item.alchemy.Potion;
 
 public class SkramEffects {
 
+  public static Holder<MobEffect> BLEED;
   public static Holder<MobEffect> BURNING_RUSH;
   public static Holder<MobEffect> FLANKED;
   public static Holder<MobEffect> HEXED;
@@ -34,6 +35,13 @@ public class SkramEffects {
   ));
 
   public static void register() {
+    BLEED = Skram.EFFECTS.register(
+      BleedEffect.NAME, () -> new BleedEffect(
+        MobEffectCategory.HARMFUL,
+        MathUtils.getColorValue(Palette.RED)
+      )
+    );
+
     BURNING_RUSH = Skram.EFFECTS.register(
       BurningRushEffect.NAME, () -> new BurningRushEffect(
         MobEffectCategory.BENEFICIAL,

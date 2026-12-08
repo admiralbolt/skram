@@ -9,6 +9,7 @@ import com.avi.skram.effect.FlankedEffect;
 import com.avi.skram.effect.HexedEffect;
 import com.avi.skram.item.SkramItems;
 import com.avi.skram.item.curios.charm.GruesomeCharm;
+import com.avi.skram.item.curios.charm.SteelClaws;
 import com.avi.skram.magic.SkramMagic;
 import com.avi.skram.magic.SpellCastingInfo;
 import com.avi.skram.misc.GenieEvent;
@@ -393,6 +394,7 @@ public class EventHandler {
     PerkJuggernaut.handleDamageEvent(event);
     PerkTeamwork.handleDamageEvent(event);
     PerkVitalicBreathing.handleDamageEvent(event);
+    SteelClaws.handleDamageEvent(event);
   }
 
   @SubscribeEvent
