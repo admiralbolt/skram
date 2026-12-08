@@ -1,5 +1,6 @@
 package com.avi.skram.perks;
 
+import com.avi.skram.item.SkramItems;
 import com.avi.skram.skills.SkillBrewing;
 import com.avi.skram.skills.SkillCooking;
 import com.avi.skram.skills.SkillHealth;
@@ -25,8 +26,9 @@ public class PerkIronGut extends Perk {
 
   public static List<ItemStack> getResearchCost() {
     return List.of(
-      new ItemStack(Items.SPIDER_EYE, 128),
-      new ItemStack(Items.STRING, 128),
+      new ItemStack(SkramItems.BEZOAR.get(), 1),
+      new ItemStack(Items.SPIDER_EYE, 64),
+      new ItemStack(Items.STRING, 64),
       new ItemStack(Items.MILK_BUCKET, 4),
       new ItemStack(Items.HONEY_BOTTLE, 4)
     );

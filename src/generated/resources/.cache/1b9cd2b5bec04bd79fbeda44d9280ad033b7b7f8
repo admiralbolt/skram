@@ -1,4 +1,6 @@
-// 26.3	2026-12-08T11:05:35.581398	skram-global/Global Loot Modifiers : skram
+// 26.3	2026-12-08T12:34:30.69816	skram-global/Global Loot Modifiers : skram
+f2b6caab83156a4adc4292b510c776fd80dfd00c data/skram/loot_modifiers/add_bezoar_to_cave_spider.json
+9b09caa6a0c692b2e3538cc81b1ad0774f4313c1 data/skram/loot_modifiers/add_bezoar_to_spitter.json
 e8e87739b18ca8773e6c75ad5472432e98487931 data/skram/loot_modifiers/add_mutant_essence_to_mutant.json
 61b1703f236888c538564f5bfcb02320cd7c4aff data/skram/loot_modifiers/add_random_record_to_chests_abandoned_camp_common_chest.json
 ab8e7496fbd2a6ac498060a63e8405453944d139 data/skram/loot_modifiers/add_random_record_to_chests_abandoned_camp_secret_chest.json

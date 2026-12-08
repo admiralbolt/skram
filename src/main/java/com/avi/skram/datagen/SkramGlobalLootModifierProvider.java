@@ -19,7 +19,7 @@ import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceWit
 import net.neoforged.neoforge.common.data.GlobalLootModifierProvider;
 import net.neoforged.neoforge.common.loot.IGlobalLootModifier;
 import net.neoforged.neoforge.common.loot.LootTableIdCondition;
-import reliquary.init.ModEntities;
+import net.petemc.mutantszombies.entity.ModEntities;
 
 import java.util.List;
 import java.util.Map;
@@ -161,6 +161,33 @@ public class SkramGlobalLootModifierProvider extends GlobalLootModifierProvider 
         )), IGlobalLootModifier.DEFAULT_PRIORITY, SkramItems.MUTANT_ESSENCE.get()
       ));
     }
+
+    // Bezoar.
+    this.add("add_bezoar_to_cave_spider", new AddItemLootModifier(
+      Optional.of(Holder.direct(
+        AllOfCondition.allOf(
+          HolderSet.direct(
+            Holder.direct(new LootTableIdCondition.Builder(Identifier.withDefaultNamespace("entities/cave_spider")).build()),
+            Holder.direct(LootItemRandomChanceWithEnchantedBonusCondition.randomChanceAndLootingBoost(
+                this.registries.lookupOrThrow(Registries.ENCHANTMENT), 0.06f, 0.01f
+              ).build()
+            ))
+        )
+      )), IGlobalLootModifier.DEFAULT_PRIORITY, SkramItems.MUTANT_ESSENCE.get()
+    ));
+
+    this.add("add_bezoar_to_spitter", new AddItemLootModifier(
+      Optional.of(Holder.direct(
+        AllOfCondition.allOf(
+          HolderSet.direct(
+            Holder.direct(new LootTableIdCondition.Builder(BuiltInRegistries.ENTITY_TYPE.getKey(ModEntities.SPITTER.get())).build()),
+            Holder.direct(LootItemRandomChanceWithEnchantedBonusCondition.randomChanceAndLootingBoost(
+                this.registries.lookupOrThrow(Registries.ENCHANTMENT), 0.2f, 0.03f
+              ).build()
+            ))
+        )
+      )), IGlobalLootModifier.DEFAULT_PRIORITY, SkramItems.MUTANT_ESSENCE.get()
+    ));
   }
 
 

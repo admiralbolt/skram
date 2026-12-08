@@ -9,15 +9,8 @@ TODO
 * Some new perks!
 * Potion Belt
 * Jewellery Recipes / Enchants / Drops? (Gold / silver / lapis / emerald / diamond)
-  * Wither Ring
-  * Wither Ring II
-  * Stone of the Sea
-  * Bezoar
-  * Bezoar II
-  * Ender Queen's Crown
   * Blast Shield?
   * Regal Pillow
-  * Steel Claws
   * 
 * Magical machines (Corrundum / iron / redstone)
   * Slot Machine (costs emeralds to spin)
@@ -33,7 +26,6 @@ Maybe board:
 Version 1.1.0
 =============
 * Added new mods: Potion Rings Reforged, JEI, Mutant Zombies.
-* Bigger bundles
 * Fixed display for Giga Bundles & Looting Bags.
 * Mega Bundles, Giga Bundles, & Looting Bags can no longer be placed inside each other.
 * Fixed descriptions for some of the new perks.
@@ -50,12 +42,13 @@ Version 1.1.0
   * Health Geode -- Increase max health!
   * Gruesome Charm -- Increase damage dealt and taken!
   * Steel Claws -- Apply bleed on melee attacks!
+  * Bezoar - Grants immunity to poison.
   * Wither Ring -- Grants immunity to the wither status.
   * Lightning Ring -- Improves casting speed of all spells by 25%.
   * Many Potion Rings!
   * Ender Necklace -- Grants immunity to blindness, can't be targeted by endermen, and weakness to water.
   * Stone of the Sea -- Grants water breathing & dolphins grace. Gain resistance while in the water.
-
+* The End now applies Void, a constant but slow damaging effect.
 
 
 Version 1.0.6

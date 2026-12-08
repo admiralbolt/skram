@@ -7,9 +7,12 @@ import com.avi.skram.client.SkramMagicClient;
 import com.avi.skram.commands.SkramCommands;
 import com.avi.skram.effect.FlankedEffect;
 import com.avi.skram.effect.HexedEffect;
+import com.avi.skram.effect.SkramEffects;
 import com.avi.skram.item.SkramItems;
+import com.avi.skram.item.curios.charm.Bezoar;
 import com.avi.skram.item.curios.charm.GruesomeCharm;
 import com.avi.skram.item.curios.charm.SteelClaws;
+import com.avi.skram.item.curios.ring.WitherRing;
 import com.avi.skram.magic.SkramMagic;
 import com.avi.skram.magic.SpellCastingInfo;
 import com.avi.skram.misc.GenieEvent;
@@ -20,9 +23,11 @@ import com.avi.skram.utils.MinecraftUtils;
 import com.avi.skram.utils.ReflectionUtils;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.ServerExplosion;
 import net.minecraft.world.level.chunk.ChunkAccess;
@@ -299,11 +304,8 @@ public class EventHandler {
       }
     }
 
-    if (event.getEffectInstance().getEffect() == MobEffects.WITHER) {
-      if (MinecraftUtils.curioEquipped(player, SkramItems.WITHER_RING.get())) {
-        event.setResult(MobEffectEvent.Applicable.Result.DO_NOT_APPLY);
-      }
-    }
+    Bezoar.handleEffectApplied(event);
+    WitherRing.handleEffectApplied(event);
   }
 
   @SubscribeEvent
@@ -446,6 +448,12 @@ public class EventHandler {
     PerkFreedomOfMovement.breakCobwebs(event);
     PerkPhotosynthesis.healInSunlight(event);
     PerkTrawler.murderFishies(event);
+
+    if (event.getEntity().tickCount % 20 == 0) {
+      if (event.getEntity().level().dimension() == Level.END) {
+        event.getEntity().addEffect(new MobEffectInstance(SkramEffects.VOID, 40, 0, true, true));
+      }
+    }
   }
 
   @SubscribeEvent

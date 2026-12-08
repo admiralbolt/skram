@@ -9,6 +9,7 @@ import com.avi.skram.item.curios.charm.ManaGeode;
 import com.avi.skram.item.curios.charm.HealthGeode;
 import com.avi.skram.item.curios.charm.GruesomeCharm;
 import com.avi.skram.item.curios.charm.SteelClaws;
+import com.avi.skram.item.curios.charm.Bezoar;
 import com.avi.skram.item.curios.necklace.EnderNecklace;
 import com.avi.skram.item.curios.ring.LightningRing;
 import com.avi.skram.item.curios.ring.WitherRing;
@@ -171,6 +172,7 @@ public class SkramItems {
   public static DeferredItem<Item> HEALTH_GEODE;
   public static DeferredItem<Item> GRUESOME_CHARM;
   public static DeferredItem<Item> STEEL_CLAWS;
+  public static DeferredItem<Item> BEZOAR;
   public static DeferredItem<Item> WITHER_RING;
   public static DeferredItem<Item> LIGHTNING_RING;
   public static DeferredItem<Item> ENDER_NECKLACE;
@@ -376,6 +378,16 @@ public class SkramItems {
       )
     );
     ADD_TO_CREATIVE_TAB.add(STEEL_CLAWS);
+
+    BEZOAR = Skram.ITEMS.register(Bezoar.NAME,
+      registryName -> new Bezoar(
+        new Item.Properties()
+          .setId(ResourceKey.create(Registries.ITEM, registryName))
+          .stacksTo(1)
+          .rarity(Rarity.RARE)
+      )
+    );
+    ADD_TO_CREATIVE_TAB.add(BEZOAR);
 
     WITHER_RING = Skram.ITEMS.register(WitherRing.NAME,
       registryName -> new WitherRing(
