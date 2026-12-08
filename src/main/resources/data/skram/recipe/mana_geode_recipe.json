@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "LGL",
+    "GCG",
+    "LGL"
+  ],
+  "key": {
+    "G": "skram:glowing_ingot",
+    "L": "minecraft:lapis_block",
+    "C": "skram:raw_corrundum_block"
+  },
+  "result": {
+    "id": "skram:mana_geode"
+  }
+}

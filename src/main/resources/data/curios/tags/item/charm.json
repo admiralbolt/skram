@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "skram:mana_earrings"
+    "skram:mana_earrings",
+    "skram:mana_geode"
   ]
 }
