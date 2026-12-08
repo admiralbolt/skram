@@ -39,13 +39,14 @@ Version 1.1.0
 * Conjure Supplies spell now gives water bottles instead of uncraftable potions.
 * Added spell favoriting! Favorite some spells then press & hold V to open and equip from your favorites!
 * Added 3 brand new ores & ingots: Silver, Corrundum, and Astralite.
-  * Silver ore is found in the overworld, and is used for making most jewellery items.
-  * Corrundum is found in the nether, and is used for making advanced redstone/magic machines.
+  * Silver ore is found in the overworld, and is primarily used for making jewellery items via glowing ingots & gems.
+  * Corrundum is found in the nether, and is primarily used for making advanced redstone/magic machines.
   * Astralite is found in the end, and is used for upgrading netherite equipment into a new higher tier, Astralite.
 * Added many curios to the game! Including:
-  * Mana Earrings
+  * Mana Earrings -- improves mana regeneration slightly.
+  * Wither Ring -- grants immunity to the wither status.
+  * Lightning Ring -- improves casting speed of all spells by 25%.
   * Many Potion Rings!
-  * 
 
 
 Version 1.0.6

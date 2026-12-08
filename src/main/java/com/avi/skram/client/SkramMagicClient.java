@@ -1,12 +1,15 @@
 package com.avi.skram.client;
 
 import com.avi.skram.SkramClient;
+import com.avi.skram.item.SkramItems;
+import com.avi.skram.item.curios.ring.LightningRing;
 import com.avi.skram.magic.SkramMagic;
 import com.avi.skram.magic.SpellCastSoundHandler;
 import com.avi.skram.magic.SpellCastingInfo;
 import com.avi.skram.magic.spells.Spell;
 import com.avi.skram.magic.spells.Spells;
 import com.avi.skram.ui.SpellUI;
+import com.avi.skram.utils.MinecraftUtils;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeMap;
@@ -33,6 +36,10 @@ public class SkramMagicClient {
         castingInfo.currentMana -= spell.manaCost;
         castingInfo.isCasting = true;
         castingInfo.castingTimer = spell.castingTimeTicks;
+        if (MinecraftUtils.curioEquipped(player, SkramItems.LIGHTNING_RING.get())) {
+          castingInfo.castingTimer = (int) (castingInfo.castingTimer * (100.0 - LightningRing.CASTING_SPEED_REDUCTION) / 100.0);
+        }
+        castingInfo.totalCastingTicks = castingInfo.castingTimer;
         castingInfo.spellName = castingInfo.equippedSpellName;
         castingInfo.startCasting = true;
       } else {
@@ -69,7 +76,7 @@ public class SkramMagicClient {
       }
 
       // Wait a tick before consuming startCasting().
-      if (castingInfo.startCasting && (spell.castingTimeTicks - castingInfo.castingTimer) >= 1) {
+      if (castingInfo.startCasting && (castingInfo.totalCastingTicks - castingInfo.castingTimer) >= 1) {
         castingInfo.startCasting = false;
       }
       castingInfo.castingTimer--;
@@ -77,9 +84,10 @@ public class SkramMagicClient {
       if (castingInfo.cancel) {
         // If we got the cancel signal from somewhere, cancel the spell.
         // We refund mana based on time left.
-        double refund = ((double) castingInfo.castingTimer / spell.castingTimeTicks) * spell.manaCost * 0.8;
+        double refund = (((double) castingInfo.castingTimer) / castingInfo.totalCastingTicks) * spell.manaCost * 0.8;
         castingInfo.isCasting = false;
         castingInfo.castingTimer = 0;
+        castingInfo.totalCastingTicks = 0;
         castingInfo.currentMana += refund;
         castingInfo.spellName = "";
         castingInfo.cancel = false;
@@ -87,6 +95,7 @@ public class SkramMagicClient {
         // Reset our values, and cast our spell.
         castingInfo.isCasting = false;
         castingInfo.castingTimer = 0;
+        castingInfo.totalCastingTicks = 0;
 
         spell.sendCastPacket(player);
       }

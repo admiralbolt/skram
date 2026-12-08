@@ -14,6 +14,7 @@ import com.avi.skram.misc.GenieEvent;
 import com.avi.skram.network.*;
 import com.avi.skram.perks.*;
 import com.avi.skram.skills.*;
+import com.avi.skram.utils.MinecraftUtils;
 import com.avi.skram.utils.ReflectionUtils;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -297,7 +298,7 @@ public class EventHandler {
     }
 
     if (event.getEffectInstance().getEffect() == MobEffects.WITHER) {
-      if (CuriosApi.getCuriosInventory(player).flatMap(inv -> inv.findFirstCurio(SkramItems.WITHER_RING.get())).isPresent()) {
+      if (MinecraftUtils.curioEquipped(player, SkramItems.WITHER_RING.get())) {
         event.setResult(MobEffectEvent.Applicable.Result.DO_NOT_APPLY);
       }
     }

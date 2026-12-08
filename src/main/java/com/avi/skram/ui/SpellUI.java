@@ -105,7 +105,7 @@ public class SpellUI {
       int baseX = (graphics.guiWidth() / 2) - (castingWidth / 2);
       int baseY = (graphics.guiHeight() / 2) + verticalOffset;
 
-      float progress = 1.0f - ((float) castingInfo.castingTimer / Spells.SPELLS_BY_NAME.get(castingInfo.spellName).castingTimeTicks);
+      float progress = 1.0f - ((float) castingInfo.castingTimer / castingInfo.totalCastingTicks);
 
       graphics.fill(baseX, baseY, baseX + castingWidth, baseY + castingHeight, manaBarBackgroundColor);
       graphics.fill(baseX, baseY, baseX + (int) (progress * castingWidth), baseY + castingHeight, castingIndicatorColor);

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "LWL",
+    "WGW",
+    "LWL"
+  ],
+  "key": {
+    "L": "minecraft:lapis_block",
+    "W": "reliquary:witch_hat",
+    "G": "skram:glowing_gem"
+  },
+  "result": {
+    "id": "skram:lightning_ring"
+  }
+}

@@ -22,6 +22,7 @@ public class SpellCastingInfo implements ValueIOSerializable {
   public String equippedSpellName = SpellMinorHeal.NAME;
   public boolean failedCasting = false;
   public boolean startCasting = false;
+  public int totalCastingTicks = 0;
 
   public SpellCastingInfo() {
 
@@ -36,6 +37,7 @@ public class SpellCastingInfo implements ValueIOSerializable {
     this.equippedSpellName = buffer.readString(buffer.readInt(), Charset.defaultCharset());
     this.failedCasting = buffer.readBoolean();
     this.startCasting = buffer.readBoolean();
+    this.totalCastingTicks = buffer.readInt();
   }
 
   public void encode(ByteBuf buffer) {
@@ -49,6 +51,7 @@ public class SpellCastingInfo implements ValueIOSerializable {
     buffer.writeCharSequence(this.equippedSpellName, Charset.defaultCharset());
     buffer.writeBoolean(this.failedCasting);
     buffer.writeBoolean(this.startCasting);
+    buffer.writeInt(this.totalCastingTicks);
   }
 
   @Override
@@ -61,6 +64,7 @@ public class SpellCastingInfo implements ValueIOSerializable {
     output.putString("equippedSpellName", this.equippedSpellName);
     output.putBoolean("failedCasting", this.failedCasting);
     output.putBoolean("startCasting", this.startCasting);
+    output.putInt("totalCastingTicks", this.totalCastingTicks);
   }
 
   @Override
@@ -73,6 +77,7 @@ public class SpellCastingInfo implements ValueIOSerializable {
     this.equippedSpellName = input.getStringOr("equippedSpellName", SpellMinorHeal.NAME);
     this.failedCasting = input.getBooleanOr("failedCasting", false);
     this.startCasting = input.getBooleanOr("startCasting", false);
+    this.totalCastingTicks = input.getIntOr("totalCastingTicks", 0);
   }
 
 }

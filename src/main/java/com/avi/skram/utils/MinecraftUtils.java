@@ -1,5 +1,6 @@
 package com.avi.skram.utils;
 
+import com.avi.skram.item.SkramItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceKey;
@@ -10,6 +11,7 @@ import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
@@ -20,6 +22,7 @@ import net.minecraft.world.level.portal.PortalShape;
 import net.minecraft.world.level.portal.TeleportTransition;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
+import top.theillusivec4.curios.api.CuriosApi;
 
 import java.util.Optional;
 
@@ -128,6 +131,10 @@ public class MinecraftUtils {
 
     Vec3 forceVector = sourceLocation.subtract(entity.position()).normalize().scale(power);
     entity.setDeltaMovement(forceVector);
+  }
+
+  public static boolean curioEquipped(LivingEntity entity, Item item) {
+    return CuriosApi.getCuriosInventory(entity).flatMap(inv -> inv.findFirstCurio(item)).isPresent();
   }
 
 }

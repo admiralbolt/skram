@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "skram:wither_ring"
+    "skram:wither_ring",
+    "skram:lightning_ring"
   ]
 }
