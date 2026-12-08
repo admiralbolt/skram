@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "skram:block/slot_machine" },
+    "facing=south": { "model": "skram:block/slot_machine", "y": 180 },
+    "facing=west": { "model": "skram:block/slot_machine", "y": 270 },
+    "facing=east": { "model": "skram:block/slot_machine", "y": 90 }
+  }
+}

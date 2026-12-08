@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "RER",
+    "ECE",
+    "RER"
+  ],
+  "key": {
+    "R": "minecraft:redstone_block",
+    "E": "minecraft:emerald_block",
+    "C": "skram:corrundum_block"
+  },
+  "result": {
+    "id": "skram:slot_machine"
+  }
+}

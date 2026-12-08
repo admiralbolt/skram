@@ -9,10 +9,8 @@ TODO
 * Some new perks!
 * Potion Belt
 * Magical machines (Corrundum / iron / redstone)
-  * Slot Machine (costs emeralds to spin)
   * XP converter (converts xp levels -> random skill xp)
   * Weapon Temperer (costs levels + materials to give permanent bonus to swords, spears, or axes).
-* Astralite icons.
 
 Maybe board:
 
@@ -46,6 +44,7 @@ Version 1.1.0
 * The End now applies Void, a constant but slow damaging effect.
 * Wearing full astralite grants immunity to void.
 * Endermen now apply blindness when they hit you.
+* Added a slot machine! Gamble with emeralds!
 
 
 Version 1.0.6

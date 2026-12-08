@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/template_vault",
+  "textures": {
+    "bottom": "skram:block/slot_machine_bottom",
+    "front": "skram:block/slot_machine_front_off",
+    "side": "skram:block/slot_machine_side_off",
+    "top": "skram:block/slot_machine_top"
+  }
+}

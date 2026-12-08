@@ -27,6 +27,7 @@ public class SkramBlocks {
 
   public static DeferredBlock<GigaChestBlock> GIGA_CHEST;
   public static DeferredBlock<MegaChestBlock> MEGA_CHEST;
+  public static DeferredBlock<SlotMachineBlock> SLOT_MACHINE;
   public static DeferredBlock<DropExperienceBlock> RAW_SILVER_BLOCK;
   public static DeferredBlock<DropExperienceBlock> SILVER_ORE;
   public static DeferredBlock<DropExperienceBlock> DEEPSLATE_SILVER_ORE;
@@ -42,6 +43,12 @@ public class SkramBlocks {
   public static Supplier<BlockEntityType<MegaChestBlockEntity>> MEGA_CHEST_BLOCK_ENTITY;
 
   public static void registerBlocks() {
+    SLOT_MACHINE = Skram.BLOCKS.register(
+      SlotMachineBlock.NAME,
+      registryName -> new SlotMachineBlock(SlotMachineBlock.properties(ResourceKey.create(Registries.BLOCK, registryName)))
+    );
+    registerItemAndCreative(SLOT_MACHINE);
+
     GIGA_CHEST = Skram.BLOCKS.register(
       GigaChestBlock.NAME, (registryName) -> new GigaChestBlock(
         BlockBehaviour.Properties.of()
