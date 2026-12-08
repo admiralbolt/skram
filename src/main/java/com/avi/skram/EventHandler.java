@@ -306,6 +306,12 @@ public class EventHandler {
       }
     }
 
+    if (event.getEffectInstance().getEffect() == SkramEffects.VOID) {
+      if (MinecraftUtils.wearingFullAstralite(player)) {
+        event.setResult(MobEffectEvent.Applicable.Result.DO_NOT_APPLY);
+      }
+    }
+
     Bezoar.handleEffectApplied(event);
     WitherRing.handleEffectApplied(event);
   }

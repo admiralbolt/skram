@@ -8,6 +8,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.BlockUtil;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityDimensions;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
@@ -135,6 +136,13 @@ public class MinecraftUtils {
 
   public static boolean curioEquipped(LivingEntity entity, Item item) {
     return CuriosApi.getCuriosInventory(entity).flatMap(inv -> inv.findFirstCurio(item)).isPresent();
+  }
+
+  public static boolean wearingFullAstralite(LivingEntity entity) {
+    return entity.getItemBySlot(EquipmentSlot.HEAD).getItem() == SkramItems.ASTRALITE_HELMET.get()
+      && entity.getItemBySlot(EquipmentSlot.CHEST).getItem() == SkramItems.ASTRALITE_CHEST.get()
+      && entity.getItemBySlot(EquipmentSlot.LEGS).getItem() == SkramItems.ASTRALITE_LEGGINGS.get()
+      && entity.getItemBySlot(EquipmentSlot.FEET).getItem() == SkramItems.ASTRALITE_BOOTS.get();
   }
 
 }

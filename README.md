@@ -8,16 +8,11 @@ TODO
 * New dimension.
 * Some new perks!
 * Potion Belt
-* Jewellery Recipes / Enchants / Drops? (Gold / silver / lapis / emerald / diamond)
-  * Blast Shield?
-  * Regal Pillow
-  * 
 * Magical machines (Corrundum / iron / redstone)
   * Slot Machine (costs emeralds to spin)
   * XP converter (converts xp levels -> random skill xp)
   * Weapon Temperer (costs levels + materials to give permanent bonus to swords, spears, or axes).
-* Astralite stuff.
-* Add void damage to the end.
+* Astralite icons.
 
 Maybe board:
 
@@ -49,6 +44,7 @@ Version 1.1.0
   * Ender Necklace -- Grants immunity to blindness, can't be targeted by endermen, and weakness to water.
   * Stone of the Sea -- Grants water breathing & dolphins grace. Gain resistance while in the water.
 * The End now applies Void, a constant but slow damaging effect.
+* Wearing full astralite grants immunity to void.
 * Endermen now apply blindness when they hit you.
 
 

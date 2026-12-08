@@ -51,7 +51,7 @@ public class SkramItems {
   );
 
   public static final ArmorMaterial ASTRALITE_ARMOR_MATERIAL = new ArmorMaterial(
-    50, makeDefense(5, 8, 10, 5, 27), 18, SoundEvents.ARMOR_EQUIP_NETHERITE, 5.0F, 0.4F, SkramItemTags.REPAIRS_ASTRALITE_ARMOR, ResourceKey.create(EquipmentAssets.ROOT_ID, Identifier.fromNamespaceAndPath(Skram.MODID, "astralite_armor"))
+    50, makeDefense(5, 8, 10, 5, 27), 18, SoundEvents.ARMOR_EQUIP_NETHERITE, 5.0F, 0.15F, SkramItemTags.REPAIRS_ASTRALITE_ARMOR, ResourceKey.create(EquipmentAssets.ROOT_ID, Identifier.fromNamespaceAndPath(Skram.MODID, "astralite_armor"))
   );
 
   private static Map<ArmorType, Integer> makeDefense(int boots, int legs, int chest, int helm, int body) {
