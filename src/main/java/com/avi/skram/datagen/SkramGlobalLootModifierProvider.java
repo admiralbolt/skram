@@ -1,13 +1,17 @@
 package com.avi.skram.datagen;
 
 import com.avi.skram.Skram;
+import com.avi.skram.item.SkramItems;
 import com.google.common.collect.ImmutableMap;
+import fuzs.mutantmonsters.common.init.ModEntityTypes;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.HolderSet;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.storage.loot.predicates.AllOfCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition;
@@ -15,6 +19,7 @@ import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceWit
 import net.neoforged.neoforge.common.data.GlobalLootModifierProvider;
 import net.neoforged.neoforge.common.loot.IGlobalLootModifier;
 import net.neoforged.neoforge.common.loot.LootTableIdCondition;
+import reliquary.init.ModEntities;
 
 import java.util.List;
 import java.util.Map;
@@ -132,6 +137,30 @@ public class SkramGlobalLootModifierProvider extends GlobalLootModifierProvider 
         )
       )), IGlobalLootModifier.DEFAULT_PRIORITY, Items.BAT_SPAWN_EGG
     ));
+
+    // Mutant Essence.
+    List<EntityType<?>> mutantTypes = List.of(
+      ModEntityTypes.MUTANT_CREEPER_ENTITY_TYPE.value(),
+      ModEntityTypes.MUTANT_ENDERMAN_ENTITY_TYPE.value(),
+      ModEntityTypes.MUTANT_SKELETON_ENTITY_TYPE.value(),
+      ModEntityTypes.MUTANT_ZOMBIE_ENTITY_TYPE.value(),
+      ModEntityTypes.SPIDER_PIG_ENTITY_TYPE.value(),
+      ModEntityTypes.MUTANT_SNOW_GOLEM_ENTITY_TYPE.value()
+    );
+    for (EntityType<?> mutant : mutantTypes) {
+      this.add("add_mutant_essence_to_mutant", new AddItemLootModifier(
+        Optional.of(Holder.direct(
+          AllOfCondition.allOf(
+            HolderSet.direct(
+              Holder.direct(new LootTableIdCondition.Builder(BuiltInRegistries.ENTITY_TYPE.getKey(mutant)).build()),
+              Holder.direct(LootItemRandomChanceWithEnchantedBonusCondition.randomChanceAndLootingBoost(
+                  this.registries.lookupOrThrow(Registries.ENCHANTMENT), 0.2f, 0.05f
+                ).build()
+              ))
+          )
+        )), IGlobalLootModifier.DEFAULT_PRIORITY, SkramItems.MUTANT_ESSENCE.get()
+      ));
+    }
   }
 
 

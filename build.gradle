@@ -177,6 +177,7 @@ dependencies {
     implementation "curse.maven:better-archeology-835687:9099998"
     implementation "curse.maven:resourceful-config-714059:9086226"
     implementation "curse.maven:potion-ring-reforged-531848:9498475"
+    implementation "curse.maven:mutants-and-zombies-1204883:9435269"
 
     // JEI.
     compileOnly "mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"

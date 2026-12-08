@@ -6,6 +6,8 @@ import com.avi.skram.blocks.SkramBlockTags;
 import com.avi.skram.entity.SkramEntities;
 import com.avi.skram.item.curios.charm.ManaEarrings;
 import com.avi.skram.item.curios.charm.ManaGeode;
+import com.avi.skram.item.curios.charm.HealthGeode;
+import com.avi.skram.item.curios.charm.GruesomeCharm;
 import com.avi.skram.item.curios.necklace.EnderNecklace;
 import com.avi.skram.item.curios.ring.LightningRing;
 import com.avi.skram.item.curios.ring.WitherRing;
@@ -133,6 +135,7 @@ public class SkramItems {
   public static DeferredItem<Item> LOOTING_BAG;
   public static DeferredItem<Item> GLOWING_INGOT;
   public static DeferredItem<Item> GLOWING_GEM;
+  public static DeferredItem<Item> MUTANT_ESSENCE;
   public static DeferredItem<Item> MEGA_BUNDLE;
   public static DeferredItem<Item> RAW_SILVER;
   public static DeferredItem<Item> SILVER_INGOT;
@@ -164,6 +167,8 @@ public class SkramItems {
   // Curios!
   public static DeferredItem<Item> MANA_EARRINGS;
   public static DeferredItem<Item> MANA_GEODE;
+  public static DeferredItem<Item> HEALTH_GEODE;
+  public static DeferredItem<Item> GRUESOME_CHARM;
   public static DeferredItem<Item> WITHER_RING;
   public static DeferredItem<Item> LIGHTNING_RING;
   public static DeferredItem<Item> ENDER_NECKLACE;
@@ -288,6 +293,7 @@ public class SkramItems {
     ASTRALITE_INGOT = registerSimple("astralite_ingot");
     GLOWING_INGOT = registerSimple("glowing_ingot");
     GLOWING_GEM = registerSimple("glowing_gem");
+    MUTANT_ESSENCE = registerSimple("mutant_essence");
 
     registerColoredBundles(MegaBundle.NAME, MegaBundle.MAX_CAPACITY, Rarity.UNCOMMON);
     registerColoredBundles(GigaBundle.NAME, GigaBundle.MAX_CAPACITY, Rarity.RARE);
@@ -297,7 +303,7 @@ public class SkramItems {
     ASTRALITE_HOE = Skram.ITEMS.registerItem("astralite_hoe", properties -> new Item(properties.hoe(ASTRALITE_MATERIAL, -4.0f, 0.0f).fireResistant()));
     ASTRALITE_SHOVEL = Skram.ITEMS.registerItem("astralite_shovel", properties -> new Item(properties.shovel(ASTRALITE_MATERIAL, -4.0f, 0.0f).fireResistant()));
     ASTRALITE_PICKAXE = Skram.ITEMS.registerItem("astralite_pickaxe", properties -> new Item(properties.pickaxe(ASTRALITE_MATERIAL, -4.0f, 0.0f).fireResistant()));
-    ASTRALITE_SWORD = Skram.ITEMS.registerItem("astralite_sword", properties -> new Item(properties.sword(ASTRALITE_MATERIAL, -3.0f, -2.4f).fireResistant()));
+    ASTRALITE_SWORD = Skram.ITEMS.registerItem("astralite_sword", properties -> new Item(properties.sword(ASTRALITE_MATERIAL, 3.0f, -2.4f).fireResistant()));
     ASTRALITE_SPEAR = Skram.ITEMS.registerItem("astralite_spear", properties -> new Item(properties.spear(ASTRALITE_MATERIAL, 1.3F, 1.3F, 0.3F, 2F, 8.0F, 5.0F, 5.1F, 7F, 4.6F).fireResistant()));
     ASTRALITE_HELMET = Skram.ITEMS.registerItem("astralite_helmet", properties -> new Item(properties.humanoidArmor(ASTRALITE_ARMOR_MATERIAL, ArmorType.HELMET).fireResistant()));
     ASTRALITE_CHEST = Skram.ITEMS.registerItem("astralite_chest", properties -> new Item(properties.humanoidArmor(ASTRALITE_ARMOR_MATERIAL, ArmorType.CHESTPLATE).fireResistant()));
@@ -338,6 +344,26 @@ public class SkramItems {
       )
     );
     ADD_TO_CREATIVE_TAB.add(MANA_GEODE);
+
+    HEALTH_GEODE = Skram.ITEMS.register(HealthGeode.NAME,
+      registryName -> new HealthGeode(
+        new Item.Properties()
+          .setId(ResourceKey.create(Registries.ITEM, registryName))
+          .stacksTo(1)
+          .rarity(Rarity.RARE)
+      )
+    );
+    ADD_TO_CREATIVE_TAB.add(HEALTH_GEODE);
+
+    GRUESOME_CHARM = Skram.ITEMS.register(GruesomeCharm.NAME,
+      registryName -> new GruesomeCharm(
+        new Item.Properties()
+          .setId(ResourceKey.create(Registries.ITEM, registryName))
+          .stacksTo(1)
+          .rarity(Rarity.RARE)
+      )
+    );
+    ADD_TO_CREATIVE_TAB.add(GRUESOME_CHARM);
 
     WITHER_RING = Skram.ITEMS.register(WitherRing.NAME,
       registryName -> new WitherRing(

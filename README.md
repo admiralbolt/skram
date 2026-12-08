@@ -44,6 +44,9 @@ Version 1.1.0
   * Astralite is found in the end, and is used for upgrading netherite equipment into a new higher tier, Astralite.
 * Added many curios to the game! Including:
   * Mana Earrings -- improves mana regeneration slightly.
+  * Mana Geode -- Increase max mana!
+  * Health Geode -- Increase max health!
+  * Gruesome Charm -- Increase damage dealt and taken!
   * Wither Ring -- grants immunity to the wither status.
   * Lightning Ring -- improves casting speed of all spells by 25%.
   * Many Potion Rings!

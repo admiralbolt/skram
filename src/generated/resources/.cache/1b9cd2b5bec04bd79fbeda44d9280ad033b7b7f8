@@ -1,4 +1,5 @@
-// 26.3	2026-11-20T15:19:05.420591	skram-global/Global Loot Modifiers : skram
+// 26.3	2026-12-08T11:05:35.581398	skram-global/Global Loot Modifiers : skram
+e8e87739b18ca8773e6c75ad5472432e98487931 data/skram/loot_modifiers/add_mutant_essence_to_mutant.json
 61b1703f236888c538564f5bfcb02320cd7c4aff data/skram/loot_modifiers/add_random_record_to_chests_abandoned_camp_common_chest.json
 ab8e7496fbd2a6ac498060a63e8405453944d139 data/skram/loot_modifiers/add_random_record_to_chests_abandoned_camp_secret_chest.json
 8bfcb55d945392034c68aadbdd738f4947e3110a data/skram/loot_modifiers/add_random_record_to_chests_abandoned_mineshaft.json

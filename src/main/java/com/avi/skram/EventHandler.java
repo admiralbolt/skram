@@ -8,6 +8,7 @@ import com.avi.skram.commands.SkramCommands;
 import com.avi.skram.effect.FlankedEffect;
 import com.avi.skram.effect.HexedEffect;
 import com.avi.skram.item.SkramItems;
+import com.avi.skram.item.curios.charm.GruesomeCharm;
 import com.avi.skram.magic.SkramMagic;
 import com.avi.skram.magic.SpellCastingInfo;
 import com.avi.skram.misc.GenieEvent;
@@ -372,6 +373,7 @@ public class EventHandler {
     SkillDemolition.applyBlastResistance(event);
     SkillMelee.handleDamageEvent(event);
     SkillRanged.handleDamageEvent(event);
+    GruesomeCharm.handleDamageEvent(event);
 
     // Apply hexed effect after increasing damage from all sources, before applying XP.
     FlankedEffect.increaseDamage(event);

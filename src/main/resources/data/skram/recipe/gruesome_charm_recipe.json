@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "MGM",
+    "GJG",
+    "MGM"
+  ],
+  "key": {
+    "M": "skram:mutant_essence",
+    "G": "minecraft:gold_block",
+    "J": "skram:glowing_gem"
+  },
+  "result": {
+    "id": "skram:gruesome_charm"
+  }
+}

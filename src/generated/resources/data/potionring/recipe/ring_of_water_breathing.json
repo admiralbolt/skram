@@ -5,7 +5,7 @@
     "#": "minecraft:sponge",
     "G": "skram:glowing_gem",
     "R": "potionring:potion_ring",
-    "S": "minecraft:tide_armor_trim_smithing_template"
+    "S": "aquaculture:neptunium_ingot"
   },
   "pattern": [
     "S#G",

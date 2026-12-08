@@ -1,4 +1,4 @@
-// 26.3	2026-12-07T14:41:43.334168	Registries for Reloadable (skram[5]): [potionring]
+// 26.3	2026-12-08T11:05:35.580732	Registries for Reloadable (skram[5]): [potionring]
 c3892f019583aefca9fa484cef7d49e786283bba data/potionring/advancement/recipes/brewing/ring_of_blindness.json
 f687614075f7fbea3415ea45367b0eaa137715d9 data/potionring/advancement/recipes/brewing/ring_of_conduit_power.json
 81363d2dd33bdc78e34349daa268b5a8bc50d9f3 data/potionring/advancement/recipes/brewing/ring_of_darkness.json
@@ -46,6 +46,6 @@ f3149ea5fb273817fd13e4773360bc663dd27bf2 data/potionring/recipe/ring_of_slow_fal
 f30cbf4422be853721169cab4279e80b6c3a8205 data/potionring/recipe/ring_of_speed.json
 24004c41db766c0173cafc2ef807839309530f98 data/potionring/recipe/ring_of_strength.json
 14f4b331cd2257bcb6925647caa821b4dfbdd0c3 data/potionring/recipe/ring_of_unluck.json
-1caeb1c75c6180ee001a889e98a74eb46d264061 data/potionring/recipe/ring_of_water_breathing.json
+850a921b285bb1a6f0b1b95b6126e45164e7c43a data/potionring/recipe/ring_of_water_breathing.json
 002fcdcad13293af2fd503eeaf076958ae46b041 data/potionring/recipe/ring_of_weakness.json
 b9228c3a4e28a24241d2e163d608dc44229c4dce data/potionring/recipe/ring_of_wither.json

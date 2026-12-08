@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "LGL",
+    "GMG",
+    "LGL"
+  ],
+  "key": {
+    "G": "skram:glowing_ingot",
+    "L": "minecraft:iron_block",
+    "M": "skram:mutant_essence"
+  },
+  "result": {
+    "id": "skram:health_geode"
+  }
+}
