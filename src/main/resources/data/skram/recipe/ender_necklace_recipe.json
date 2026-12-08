@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "EHE",
+    "RCR",
+    "GGG"
+  ],
+  "key": {
+    "E": "minecraft:ender_eye",
+    "H": "mutantmonsters:endersoul_hand",
+    "C": "minecraft:end_crystal",
+    "G": "skram:glowing_gem",
+    "R": "minecraft:end_rod"
+  },
+  "result": {
+    "id": "skram:ender_necklace"
+  }
+}

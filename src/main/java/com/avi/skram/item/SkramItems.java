@@ -5,6 +5,7 @@ import com.avi.skram.audio.SkramSounds;
 import com.avi.skram.blocks.SkramBlockTags;
 import com.avi.skram.entity.SkramEntities;
 import com.avi.skram.item.curios.charm.ManaEarrings;
+import com.avi.skram.item.curios.necklace.EnderNecklace;
 import com.avi.skram.item.curios.ring.LightningRing;
 import com.avi.skram.item.curios.ring.WitherRing;
 import com.google.common.collect.Maps;
@@ -162,6 +163,7 @@ public class SkramItems {
   public static DeferredItem<Item> MANA_EARRINGS;
   public static DeferredItem<Item> WITHER_RING;
   public static DeferredItem<Item> LIGHTNING_RING;
+  public static DeferredItem<Item> ENDER_NECKLACE;
 
   // Spawn Eggs.
   public static DeferredItem<Item> SPAWN_EGG_ENDER_CREEPER;
@@ -342,6 +344,16 @@ public class SkramItems {
       )
     );
     ADD_TO_CREATIVE_TAB.add(LIGHTNING_RING);
+
+    ENDER_NECKLACE = Skram.ITEMS.register(EnderNecklace.NAME,
+      registryName -> new EnderNecklace(
+        new Item.Properties()
+          .setId(ResourceKey.create(Registries.ITEM, registryName))
+          .stacksTo(1)
+          .rarity(Rarity.RARE)
+      )
+    );
+    ADD_TO_CREATIVE_TAB.add(ENDER_NECKLACE);
 
     SPELL_SCROLL = Skram.ITEMS.register(SpellScroll.NAME,
       registryName -> new SpellScroll(
