@@ -21,11 +21,13 @@ import com.avi.skram.perks.*;
 import com.avi.skram.skills.*;
 import com.avi.skram.utils.MinecraftUtils;
 import com.avi.skram.utils.ReflectionUtils;
+import fuzs.mutantmonsters.common.world.entity.mutant.MutantEnderman;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.monster.Enderman;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
@@ -397,6 +399,13 @@ public class EventHandler {
     PerkTeamwork.handleDamageEvent(event);
     PerkVitalicBreathing.handleDamageEvent(event);
     SteelClaws.handleDamageEvent(event);
+
+    // Make endermangs apply blindness.
+    if (event.getEntity() instanceof Player player) {
+      if (event.getSource().getEntity() instanceof Enderman || event.getSource().getEntity() instanceof MutantEnderman) {
+        player.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 100, 0, false, true));
+      }
+    }
   }
 
   @SubscribeEvent
