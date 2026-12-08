@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PGP",
+    "GNG",
+    "PGP"
+  ],
+  "key": {
+    "P": "minecraft:prismarine_crystals",
+    "G": "skram:glowing_ingot",
+    "N": "aquaculture:neptunium_block"
+  },
+  "result": {
+    "id": "skram:stone_of_the_sea"
+  }
+}

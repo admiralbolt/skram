@@ -36,7 +36,7 @@ public class PotionRingRecipeOverrides extends RecipeProvider {
     rings(this.output, ringSearch("ring_of_jump_boost"), Items.RABBIT_FOOT, Items.SLIME_BLOCK);
     rings(this.output, ringSearch("ring_of_fire_resistance"), Items.MAGMA_CREAM, Items.BURN_POTTERY_SHERD);
     rings(this.output, ringSearch("ring_of_night_vision"), Items.GOLDEN_CARROT, Items.ENDER_EYE);
-    rings(this.output, ringSearch("ring_of_water_breathing"), Items.SPONGE, Items.TIDE_ARMOR_TRIM_SMITHING_TEMPLATE);
+    rings(this.output, ringSearch("ring_of_water_breathing"), Items.SPONGE, AquaItems.NEPTUNIUM_INGOT);
     rings(this.output, ringSearch("ring_of_glowing"), Items.GLOWSTONE_DUST, Items.LANTERN);
     rings(this.output, ringSearch("ring_of_levitation"), Items.SHULKER_SHELL, Items.BREEZE_ROD);
     rings(this.output, ringSearch("ring_of_conduit_power"), Items.CONDUIT, Items.DIAMOND_NAUTILUS_ARMOR);

@@ -47,6 +47,8 @@ Version 1.1.0
   * Wither Ring -- grants immunity to the wither status.
   * Lightning Ring -- improves casting speed of all spells by 25%.
   * Many Potion Rings!
+  * Ender Necklace -- Grants immunity to blindness, can't be targeted by endermen, and weakness to water.
+  
 
 
 Version 1.0.6

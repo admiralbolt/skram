@@ -8,6 +8,7 @@ import com.avi.skram.item.curios.charm.ManaEarrings;
 import com.avi.skram.item.curios.necklace.EnderNecklace;
 import com.avi.skram.item.curios.ring.LightningRing;
 import com.avi.skram.item.curios.ring.WitherRing;
+import com.avi.skram.item.curios.necklace.StoneOfTheSea;
 import com.google.common.collect.Maps;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.component.DataComponents;
@@ -164,6 +165,7 @@ public class SkramItems {
   public static DeferredItem<Item> WITHER_RING;
   public static DeferredItem<Item> LIGHTNING_RING;
   public static DeferredItem<Item> ENDER_NECKLACE;
+  public static DeferredItem<Item> STONE_OF_THE_SEA;
 
   // Spawn Eggs.
   public static DeferredItem<Item> SPAWN_EGG_ENDER_CREEPER;
@@ -354,6 +356,16 @@ public class SkramItems {
       )
     );
     ADD_TO_CREATIVE_TAB.add(ENDER_NECKLACE);
+
+    STONE_OF_THE_SEA = Skram.ITEMS.register(StoneOfTheSea.NAME,
+      registryName -> new StoneOfTheSea(
+        new Item.Properties()
+          .setId(ResourceKey.create(Registries.ITEM, registryName))
+          .stacksTo(1)
+          .rarity(Rarity.RARE)
+      )
+    );
+    ADD_TO_CREATIVE_TAB.add(STONE_OF_THE_SEA);
 
     SPELL_SCROLL = Skram.ITEMS.register(SpellScroll.NAME,
       registryName -> new SpellScroll(
