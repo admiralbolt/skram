@@ -41,7 +41,7 @@ public class AncientLampFabricatorScreen extends AbstractContainerScreen<Ancient
     Component xpCost = Component.translatable("container.ancient_lamp_fabricator.xp_cost")
       .withStyle(style -> style.withColor(0x55FF55));
     MultiLineTextWidget xpCostWidget = new MultiLineTextWidget(xpCost, this.font);
-    xpCostWidget.setPosition(this.leftPos + 36, this.topPos + 50);
+    xpCostWidget.setPosition(this.leftPos + 42, this.topPos + 50);
     this.addRenderableWidget(xpCostWidget);
 
     this.updateCraftButton();

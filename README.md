@@ -8,9 +8,6 @@ TODO
 * New dimension.
 * Some new perks!
 * Potion Belt
-* Magical machines (Corrundum / iron / redstone)
-  * XP converter (converts xp levels -> random skill xp)
-  * Weapon Temperer (costs levels + materials to give permanent bonus to swords, spears, or axes).
 
 Maybe board:
 
@@ -29,6 +26,7 @@ Version 1.1.0
   * Silver ore is found in the overworld, and is primarily used for making jewellery items via glowing ingots & gems.
   * Corrundum is found in the nether, and is primarily used for making advanced redstone/magic machines.
   * Astralite is found in the end, and is used for upgrading netherite equipment into a new higher tier, Astralite.
+* Added a new smithing ability! Craft a sharpening stone and use it on a weapon (axe / sword / spear) to give it a permanent damage boost!
 * Added many curios to the game! Including:
   * Mana Earrings -- Improves mana regeneration!
   * Mana Geode -- Increase max mana!
@@ -45,6 +43,7 @@ Version 1.1.0
 * Wearing full astralite grants immunity to void.
 * Endermen now apply blindness when they hit you.
 * Added a slot machine! Gamble with emeralds!
+* Added an ancient lamp fabricator! Use a corrundum ingot & 30 xp levels to craft a random ancient lamp!
 
 
 Version 1.0.6

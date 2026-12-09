@@ -1,2 +1,12 @@
-// 26.3	2026-12-06T12:45:35.540848	skram-global/Tags for minecraft:item mod id skram
+// 26.3	2026-12-08T16:32:01.730455	skram-global/Tags for minecraft:item mod id skram
+ec96c0db89c72d991118230055f74140bef12bf1 data/minecraft/tags/item/axes.json
+df388dd4d62c1a86bdda01c93392566de797f9d9 data/minecraft/tags/item/chest_armor.json
+a3fb156c365b1beb4ce1f54726893966756e5a80 data/minecraft/tags/item/foot_armor.json
+d0d73f2a185a9270107845c0d3b20ea7b572069d data/minecraft/tags/item/head_armor.json
+f3fb60faac656ec1433117c0b1810dced6329436 data/minecraft/tags/item/hoes.json
+ae017f6df9483ab2b0aa4d272b721052ae4804f5 data/minecraft/tags/item/leg_armor.json
+17826f3155786d11ce88299a8bda43cbf379161e data/minecraft/tags/item/pickaxes.json
+7a64f47af96b4ea3bc3dbbae3919297b03e82e4e data/minecraft/tags/item/shovels.json
+a23e2392272368a28c61dc540dac1e105373cab3 data/minecraft/tags/item/spears.json
+7dd7690632252097beb5636e41232405e220d794 data/minecraft/tags/item/swords.json
 f3fb60faac656ec1433117c0b1810dced6329436 data/rightclickharvest/tags/item/high_tier_hoes.json

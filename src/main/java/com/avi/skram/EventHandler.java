@@ -383,6 +383,7 @@ public class EventHandler {
     PerkSniper.handleDamageEvent(event);
     SkillDemolition.applyBlastResistance(event);
     SkillMelee.handleDamageEvent(event);
+    SkillSmithing.handleDamageEvent(event);
     SkillRanged.handleDamageEvent(event);
     GruesomeCharm.handleDamageEvent(event);
 

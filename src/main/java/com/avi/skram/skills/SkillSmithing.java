@@ -1,15 +1,27 @@
 package com.avi.skram.skills;
 
+import com.avi.skram.Skram;
 import com.avi.skram.item.SkramItems;
 import io.netty.buffer.ByteBuf;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.resources.Identifier;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.world.entity.EquipmentSlotGroup;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.neoforged.neoforge.event.AnvilUpdateEvent;
 import net.neoforged.neoforge.event.entity.player.AnvilCraftEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
+import org.w3c.dom.Attr;
 
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -32,14 +44,32 @@ public class SkillSmithing extends Skill {
   public static final int SMITHING_SPEED_INDEX = 0;
   public static final int DOUBLE_PRODUCTION_INDEX = 1;
   public static final int ENHANCE_REPAIR_INDEX = 2;
+  public static final int SHARPENED_EDGE_INDEX = 3;
+
+  public static final Identifier SHARPENED_EDGE = Identifier.fromNamespaceAndPath(Skram.MODID, "smithing_sharpened_edge");
 
   public SkillSmithing() {
     super(NAME, 1, 0);
-    this.enabledAbilities = new boolean[]{true, true, true};
+    this.enabledAbilities = new boolean[]{true, true, true, true};
   }
 
   public SkillSmithing(ByteBuf buffer) {
     super(buffer);
+    this.ensureSharpenedEdgeAbility();
+  }
+
+  private void ensureSharpenedEdgeAbility() {
+    if (this.enabledAbilities.length <= SHARPENED_EDGE_INDEX) {
+      int previousLength = this.enabledAbilities.length;
+      this.enabledAbilities = Arrays.copyOf(this.enabledAbilities, SHARPENED_EDGE_INDEX + 1);
+      this.enabledAbilities[previousLength] = true;
+    }
+  }
+
+  @Override
+  public void deserialize(net.minecraft.world.level.storage.ValueInput input) {
+    super.deserialize(input);
+    this.ensureSharpenedEdgeAbility();
   }
 
   public static void setupXPMap() {
@@ -103,18 +133,56 @@ public class SkillSmithing extends Skill {
     return 0.02 * this.level;
   }
 
+  public double getSharpenedEdgeBonus() {
+    return 0.02 * this.level;
+  }
+
+  public static void handleDamageEvent(LivingDamageEvent.Pre event) {
+    if (!(event.getSource().getDirectEntity() instanceof Player player)) return;
+    if (event.getSource().getEntity() instanceof Projectile) return;
+    if (player.level().isClientSide()) return;
+
+    SkillSmithing smithing = player.getData(Skills.SMITHING);
+    if (smithing.enabledAbilities[SHARPENED_EDGE_INDEX]) {
+      event.setNewDamage(event.getNewDamage() * (float) (1 + smithing.getSharpenedEdgeBonus()));
+    }
+  }
+
   public static void handleAnvilUpdate(AnvilUpdateEvent event) {
     // Check to see if it's a repair event.
     ItemStack left = event.getLeft();
     ItemStack right = event.getRight();
-    if (!left.isValidRepairItem(right)) return;
+    if (left.isValidRepairItem(right)) {
+      Player player = event.getPlayer();
+      SkillSmithing smithing = player.getData(Skills.SMITHING);
+      ItemStack output = event.getOutput();
+      if (smithing.enabledAbilities[ENHANCE_REPAIR_INDEX]) {
+        int additionalRepair = (int) ((left.getDamageValue() - output.getDamageValue()) * smithing.getRepairBonus());
+        output.setDamageValue(output.getDamageValue() - additionalRepair);
+      }
+      return;
+    }
 
-    Player player = event.getPlayer();
-    SkillSmithing smithing = player.getData(Skills.SMITHING);
-    ItemStack output = event.getOutput();
-    if (smithing.enabledAbilities[ENHANCE_REPAIR_INDEX]) {
-      int additionalRepair = (int) ((left.getDamageValue() - output.getDamageValue()) * smithing.getRepairBonus());
-      output.setDamageValue(output.getDamageValue() - additionalRepair);
+    // Check to see if it's a sharpening event.
+    if (right.getItem() == SkramItems.SHARPENING_STONE.get() && (left.is(ItemTags.SWORDS) || left.is(ItemTags.AXES) || left.is(ItemTags.SPEARS))) {
+      Player player = event.getPlayer();
+      SkillSmithing smithing = player.getData(Skills.SMITHING);
+      if (!smithing.enabledAbilities[SHARPENED_EDGE_INDEX]) return;
+
+      ItemAttributeModifiers modifiers = left.getOrDefault(DataComponents.ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.EMPTY);
+      AttributeModifier bonusDamage = new AttributeModifier(
+        SHARPENED_EDGE,
+        smithing.getSharpenedEdgeBonus(),
+        AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL
+      );
+      ItemStack output = left.copy();
+      output.set(DataComponents.ATTRIBUTE_MODIFIERS, modifiers.withModifierAdded(
+        Attributes.ATTACK_DAMAGE,
+        bonusDamage,
+        EquipmentSlotGroup.MAINHAND
+      ));
+      event.setOutput(output);
+      event.setXpCost(10);
     }
   }
 
@@ -122,15 +190,23 @@ public class SkillSmithing extends Skill {
     // Make sure it's a repair event!
     ItemStack left = event.getLeft();
     ItemStack right = event.getRight();
-    if (!left.isValidRepairItem(right)) return;
+    if (left.isValidRepairItem(right)) {
+      Player player = event.getEntity();
+      if (player.level().isClientSide()) return;
 
-    Player player = event.getEntity();
-    SkillSmithing smithing = player.getData(Skills.SMITHING);
-    ItemStack output = event.getOutput();
+      SkillSmithing smithing = player.getData(Skills.SMITHING);
+      ItemStack output = event.getOutput();
 
-    if (player.level().isClientSide()) return;
+      smithing.addXp(player, 2 * (left.getDamageValue() - output.getDamageValue()));
+    }
 
-    smithing.addXp(player, 2 * (left.getDamageValue() - output.getDamageValue()));
+    if (right.getItem() == SkramItems.SHARPENING_STONE.get() && (left.is(ItemTags.SWORDS) || left.is(ItemTags.AXES) || left.is(ItemTags.SPEARS))) {
+      Player player = event.getEntity();
+      if (player.level().isClientSide()) return;
+
+      SkillSmithing smithing = player.getData(Skills.SMITHING);
+      smithing.addXp(player, 600);
+    }
   }
 
   @Override
@@ -138,7 +214,8 @@ public class SkillSmithing extends Skill {
     return java.util.List.of(
       new AbilityDescription("Furnace Speed: +" + (int) (100 * this.getSmithingSpeed()) + "%.", SMITHING_SPEED_INDEX),
       new AbilityDescription("Double Production Chance: " + (int) (100 * this.getDoubleProductionChance()) + "%.", DOUBLE_PRODUCTION_INDEX),
-      new AbilityDescription("Enhance Repairs: +" + (int) (100 * this.getRepairBonus()) + "%.", ENHANCE_REPAIR_INDEX)
+      new AbilityDescription("Enhance Repairs: +" + (int) (100 * this.getRepairBonus()) + "%.", ENHANCE_REPAIR_INDEX),
+      new AbilityDescription("Sharpened Edge: +" + (int) (100 * this.getSharpenedEdgeBonus()) + "%.", SHARPENED_EDGE_INDEX)
     );
   }
 

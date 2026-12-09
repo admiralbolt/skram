@@ -138,6 +138,7 @@ public class SkramItems {
   public static DeferredItem<Item> GLOWING_INGOT;
   public static DeferredItem<Item> GLOWING_GEM;
   public static DeferredItem<Item> MUTANT_ESSENCE;
+  public static DeferredItem<Item> SHARPENING_STONE;
   public static DeferredItem<Item> MEGA_BUNDLE;
   public static DeferredItem<Item> RAW_SILVER;
   public static DeferredItem<Item> SILVER_INGOT;
@@ -298,6 +299,13 @@ public class SkramItems {
     GLOWING_INGOT = registerSimple("glowing_ingot");
     GLOWING_GEM = registerSimple("glowing_gem");
     MUTANT_ESSENCE = registerSimple("mutant_essence");
+    SHARPENING_STONE = Skram.ITEMS.register(
+      SharpeningStone.NAME,
+      registryName -> new SharpeningStone(
+        new Item.Properties().setId(ResourceKey.create(Registries.ITEM, registryName))
+      )
+    );
+    ADD_TO_CREATIVE_TAB.add(SHARPENING_STONE);
 
     registerColoredBundles(MegaBundle.NAME, MegaBundle.MAX_CAPACITY, Rarity.UNCOMMON);
     registerColoredBundles(GigaBundle.NAME, GigaBundle.MAX_CAPACITY, Rarity.RARE);
