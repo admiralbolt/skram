@@ -1,5 +1,5 @@
 {
-  "parent": "skram:ranged_entity_minecraft_vindicator",
+  "parent": "skram:ranged_entity_minecraft_warden",
   "criteria": {
     "ranged_entity": {
       "conditions": {

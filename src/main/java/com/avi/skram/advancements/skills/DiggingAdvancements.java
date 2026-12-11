@@ -26,8 +26,6 @@ public class DiggingAdvancements {
     Pair.of(Blocks.CLAY, 1),
     Pair.of(Blocks.COARSE_DIRT, 1),
     Pair.of(Blocks.DIRT, 1),
-    Pair.of(Blocks.DIRT_PATH, 1),
-    Pair.of(Blocks.FARMLAND, 1),
     Pair.of(Blocks.GRASS_BLOCK, 1),
     Pair.of(Blocks.GRAVEL, 1),
     Pair.of(Blocks.MUD, 2),

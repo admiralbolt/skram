@@ -1,5 +1,5 @@
 {
-  "parent": "skram:melee_entity_minecraft_vindicator",
+  "parent": "skram:melee_entity_minecraft_warden",
   "criteria": {
     "melee_entity": {
       "conditions": {

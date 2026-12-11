@@ -1,5 +1,5 @@
 {
-  "parent": "skram:mine_deepslate_redstone_ore",
+  "parent": "skram:mine_block_skram_deepslate_silver_ore",
   "criteria": {
     "mine_block": {
       "conditions": {

@@ -1,5 +1,5 @@
 {
-  "parent": "skram:smelt_item_minecraft_netherite_scrap",
+  "parent": "skram:smelt_item_skram_silver_ingot",
   "criteria": {
     "smelt_thing": {
       "conditions": {

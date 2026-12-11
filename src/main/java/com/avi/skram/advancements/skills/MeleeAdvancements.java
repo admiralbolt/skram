@@ -4,6 +4,7 @@ import com.avi.skram.Skram;
 import com.avi.skram.advancements.SkramAdvancements;
 import com.avi.skram.utils.DataGenerationUtils;
 import com.mojang.datafixers.util.Pair;
+import fuzs.mutantmonsters.common.init.ModEntityTypes;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.advancements.AdvancementRewards;
@@ -61,6 +62,7 @@ public class MeleeAdvancements {
     Pair.of(EntityTypes.STRAY, 1),
     Pair.of(EntityTypes.VEX, 1),
     Pair.of(EntityTypes.VINDICATOR, 1),
+    Pair.of(EntityTypes.WARDEN, 3),
     Pair.of(EntityTypes.WITCH, 1),
     Pair.of(EntityTypes.WITHER_SKELETON, 1),
     Pair.of(EntityTypes.WITHER, 3),

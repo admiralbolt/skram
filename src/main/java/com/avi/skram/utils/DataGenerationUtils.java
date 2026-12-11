@@ -82,6 +82,7 @@ public class DataGenerationUtils {
     .put(EntityTypes.TURTLE, Items.TURTLE_SPAWN_EGG)
     .put(EntityTypes.VEX, Items.VEX_SPAWN_EGG)
     .put(EntityTypes.VINDICATOR, Items.VINDICATOR_SPAWN_EGG)
+    .put(EntityTypes.WARDEN, Items.WARDEN_SPAWN_EGG)
     .put(EntityTypes.WITCH, Items.WITCH_SPAWN_EGG)
     .put(EntityTypes.WITHER, Items.WITHER_SPAWN_EGG)
     .put(EntityTypes.WITHER_SKELETON, Items.WITHER_SKELETON_SPAWN_EGG)

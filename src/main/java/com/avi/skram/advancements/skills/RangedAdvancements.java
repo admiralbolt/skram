@@ -61,6 +61,7 @@ public class RangedAdvancements {
     Pair.of(EntityTypes.STRAY, 1),
     Pair.of(EntityTypes.VEX, 1),
     Pair.of(EntityTypes.VINDICATOR, 1),
+    Pair.of(EntityTypes.WARDEN, 2),
     Pair.of(EntityTypes.WITCH, 1),
     Pair.of(EntityTypes.WITHER_SKELETON, 1),
     Pair.of(EntityTypes.WITHER, 3),

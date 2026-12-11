@@ -1,5 +1,5 @@
 {
-  "parent": "skram:smelt_item_minecraft_copper_ingot",
+  "parent": "skram:smelt_item_skram_corrundum_ingot",
   "criteria": {
     "smelt_thing": {
       "conditions": {

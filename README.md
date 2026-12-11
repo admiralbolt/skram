@@ -12,11 +12,6 @@ TODO
 
 * Make font size slightly smaller for 3 digits in giga chest.
 * Deposit takes contents out of bundles, but leaves bundles in inventory.
-* Warden add to advancements.
-* Silver / Corrundum / Astralite add to advancements.
-* Overgrowth with right click harvest.
-
-
 
 Maybe board:
 
@@ -26,6 +21,9 @@ Version 1.1.1
 =============
 * Fix a bug where fortune was applying to certain blocks when it shouldn't.
 * Overgrowth perk now works correctly with right click harvesting.
+* Added the warden to the advancements for melee & ranged.
+* Added the new ores to both mining & smithing advancements.
+* Removed the dirt path + farmland advancements from digging, as they were impossible to get.
 
 
 Version 1.1.0

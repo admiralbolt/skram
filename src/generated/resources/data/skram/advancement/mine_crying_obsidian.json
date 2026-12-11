@@ -1,5 +1,5 @@
 {
-  "parent": "skram:mine_copper_ore",
+  "parent": "skram:mine_block_skram_corrundum_ore",
   "criteria": {
     "mine_block": {
       "conditions": {

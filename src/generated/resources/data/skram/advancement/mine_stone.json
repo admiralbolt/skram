@@ -1,5 +1,5 @@
 {
-  "parent": "skram:mine_sandstone",
+  "parent": "skram:mine_block_skram_silver_ore",
   "criteria": {
     "mine_block": {
       "conditions": {

@@ -3,6 +3,7 @@ package com.avi.skram.advancements.skills;
 import com.avi.skram.Skram;
 import com.avi.skram.advancements.ItemSmeltedTrigger;
 import com.avi.skram.advancements.SkramAdvancements;
+import com.avi.skram.item.SkramItems;
 import com.avi.skram.utils.DataGenerationUtils;
 import com.mojang.datafixers.util.Pair;
 import net.minecraft.advancements.Advancement;
@@ -26,9 +27,11 @@ import java.util.stream.Collectors;
 public class SmithingAdvancements {
 
   public static final List<Pair<Item, Integer>> SMITHING_LOG = List.of(
+    Pair.of(SkramItems.ASTRALITE_INGOT.get(), 3),
     Pair.of(Items.BRICK, 1),
     Pair.of(Items.CHARCOAL, 1),
     Pair.of(Items.COPPER_INGOT, 1),
+    Pair.of(SkramItems.CORRUNDUM_INGOT.get(), 2),
     Pair.of(Items.CRACKED_DEEPSLATE_BRICKS, 1),
     Pair.of(Items.CRACKED_DEEPSLATE_TILES, 1),
     Pair.of(Items.CRACKED_NETHER_BRICKS, 1),
@@ -42,6 +45,7 @@ public class SmithingAdvancements {
     Pair.of(Items.GOLD_NUGGET, 1),
     Pair.of(Items.NETHER_BRICK, 2),
     Pair.of(Items.NETHERITE_SCRAP, 3),
+    Pair.of(SkramItems.SILVER_INGOT.get(), 1),
     Pair.of(Items.SMOOTH_BASALT, 1),
     Pair.of(Items.SMOOTH_QUARTZ, 1),
     Pair.of(Items.SMOOTH_RED_SANDSTONE, 2),

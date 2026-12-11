@@ -3,6 +3,7 @@ package com.avi.skram.advancements.skills;
 import com.avi.skram.Skram;
 import com.avi.skram.advancements.BreakBlockTrigger;
 import com.avi.skram.advancements.SkramAdvancements;
+import com.avi.skram.blocks.SkramBlocks;
 import com.mojang.datafixers.util.Pair;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.AdvancementHolder;
@@ -28,12 +29,14 @@ public class MiningAdvancements {
   public static final List<Pair<Block, Integer>> MINING_LOG = List.of(
     Pair.of(Blocks.ANCIENT_DEBRIS, 3),
     Pair.of(Blocks.ANDESITE, 1),
+    Pair.of(SkramBlocks.ASTRALITE_ORE.get(), 3),
     Pair.of(Blocks.BASALT, 1),
     Pair.of(Blocks.BLACKSTONE, 1),
     Pair.of(Blocks.CINNABAR, 1),
     Pair.of(Blocks.COAL_ORE, 1),
     Pair.of(Blocks.COBBLESTONE, 1),
     Pair.of(Blocks.COPPER_ORE, 1),
+    Pair.of(SkramBlocks.CORRUNDUM_ORE.get(), 2),
     Pair.of(Blocks.CRYING_OBSIDIAN, 3),
     Pair.of(Blocks.DEEPSLATE, 1),
     Pair.of(Blocks.DEEPSLATE_COAL_ORE, 1),
@@ -44,6 +47,7 @@ public class MiningAdvancements {
     Pair.of(Blocks.DEEPSLATE_IRON_ORE, 1),
     Pair.of(Blocks.DEEPSLATE_LAPIS_ORE, 1),
     Pair.of(Blocks.DEEPSLATE_REDSTONE_ORE, 1),
+    Pair.of(SkramBlocks.DEEPSLATE_SILVER_ORE.get(), 1),
     Pair.of(Blocks.DIAMOND_ORE, 2),
     Pair.of(Blocks.DIORITE, 1),
     Pair.of(Blocks.DRIPSTONE_BLOCK, 1),
@@ -58,6 +62,7 @@ public class MiningAdvancements {
     Pair.of(Blocks.OBSIDIAN, 2),
     Pair.of(Blocks.REDSTONE_ORE, 1),
     Pair.of(Blocks.SANDSTONE, 1),
+    Pair.of(SkramBlocks.SILVER_ORE.get(), 1),
     Pair.of(Blocks.STONE, 1),
     Pair.of(Blocks.SULFUR, 1),
     Pair.of(Blocks.TUFF, 1)

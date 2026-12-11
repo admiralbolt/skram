@@ -1,5 +1,5 @@
 {
-  "parent": "skram:skram_root",
+  "parent": "skram:smelt_item_skram_astralite_ingot",
   "criteria": {
     "smelt_thing": {
       "conditions": {

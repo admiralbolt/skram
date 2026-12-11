@@ -1,5 +1,5 @@
 {
-  "parent": "skram:dig_farmland",
+  "parent": "skram:dig_dirt",
   "criteria": {
     "dig_block": {
       "conditions": {
