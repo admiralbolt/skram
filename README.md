@@ -9,9 +9,24 @@ TODO
 * Some new perks!
 * Potion Belt
 
+
+* Make font size slightly smaller for 3 digits in giga chest.
+* Deposit takes contents out of bundles, but leaves bundles in inventory.
+* Warden add to advancements.
+* Silver / Corrundum / Astralite add to advancements.
+* Overgrowth with right click harvest.
+
+
+
 Maybe board:
 
 * Silk Road: Athletics/Sailing/Mercantile -- some kind of trade between villages quest thing?
+
+Version 1.1.1
+=============
+* Fix a bug where fortune was applying to certain blocks when it shouldn't.
+* Overgrowth perk now works correctly with right click harvesting.
+
 
 Version 1.1.0
 =============

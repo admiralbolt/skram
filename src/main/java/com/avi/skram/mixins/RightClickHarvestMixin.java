@@ -1,5 +1,7 @@
 package com.avi.skram.mixins;
 
+import com.avi.skram.perks.PerkOvergrowth;
+import com.avi.skram.perks.Perks;
 import com.avi.skram.skills.SkillFarming;
 import com.avi.skram.skills.Skills;
 import com.avi.skram.utils.MathUtils;
@@ -7,6 +9,7 @@ import io.github.jamalam360.rightclickharvest.RightClickHarvest;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -29,9 +32,16 @@ public class RightClickHarvestMixin {
     Item replant = state.getCloneItemStack(world, pos, true).getItem();
     boolean[] removedReplant = new boolean[]{!removeReplant};
     final int countMultiplier;
+    boolean overgrowth = false;
     if (entity instanceof Player player) {
       SkillFarming farming = player.getData(Skills.FARMING);
       countMultiplier = MathUtils.getScalingRandom(farming.getFortuneChance());
+      PerkOvergrowth perk = player.getData(Perks.OVERGROWTH);
+      if (perk.isFullyEnabled()) {
+        player.level().addFreshEntity(
+          new ExperienceOrb(player.level(), player.getX(), player.getY() + 0.3, player.getZ(), 1)
+        );
+      }
     } else {
       countMultiplier = 1;
     }
@@ -45,6 +55,7 @@ public class RightClickHarvestMixin {
 
       Block.popResource(world, pos, stack);
     });
+
     state.spawnAfterBreak(world, pos, toolStack, true);
     ci.cancel();
   }

@@ -109,7 +109,7 @@ public class EventHandler {
       SkillWoodcutting.gainXp(event);
       // Trigger the break block criteria!
       Skram.BREAK_BLOCK_TRIGGER.get().trigger((ServerPlayer) event.getPlayer(), event.getState());
-    } else if (SkillFarming.isPlantFullyGrown((ServerLevel) event.getPlayer().level(), event.getState(), event.getPos())) {
+    } else if (SkillFarming.isGrowablePlant(event.getState()) && SkillFarming.isPlantFullyGrown((ServerLevel) event.getPlayer().level(), event.getState(), event.getPos())) {
       // We include some extras in here to handle all the cross skill xp sources.
       SkillBotany.gainXp(event);
       SkillFarming.gainXp(event);
@@ -119,8 +119,8 @@ public class EventHandler {
     }
 
     // Remove the block from our map.
-    pob.playerOwnedBlocks.remove(event.getPos());
-    chunk.markUnsaved();
+//    pob.playerOwnedBlocks.remove(event.getPos());
+//    chunk.markUnsaved();
   }
 
   @SubscribeEvent
@@ -143,6 +143,10 @@ public class EventHandler {
       SkillMining.applyFortune(event);
       SkillWoodcutting.applyFortune(event);
     }
+
+    // Remove the block from our map.
+    pob.playerOwnedBlocks.remove(event.getPos());
+    chunk.markUnsaved();
   }
 
   @SubscribeEvent
