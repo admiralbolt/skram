@@ -10,9 +10,6 @@ TODO
 * Potion Belt
 
 
-* Make font size slightly smaller for 3 digits in giga chest.
-* Deposit takes contents out of bundles, but leaves bundles in inventory.
-
 Maybe board:
 
 * Silk Road: Athletics/Sailing/Mercantile -- some kind of trade between villages quest thing?
@@ -24,6 +21,9 @@ Version 1.1.1
 * Added the warden to the advancements for melee & ranged.
 * Added the new ores to both mining & smithing advancements.
 * Removed the dirt path + farmland advancements from digging, as they were impossible to get.
+* Giga Chest font size slightly reduced for items with 3 digits.
+* The Deposit button now deposits all items stored in bundles. It still doesn't affect items in the hotbar.
+* Yet another small buff to fishing (+50xp per pull).
 
 
 Version 1.1.0

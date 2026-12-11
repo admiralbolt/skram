@@ -1,6 +1,7 @@
 package com.avi.skram.inventory;
 
 import com.avi.skram.blocks.entity.GigaChestBlockEntity;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
@@ -9,6 +10,11 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemStackTemplate;
+import net.minecraft.world.item.component.BundleContents;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class GigaChestMenu extends AbstractContainerMenu {
 
@@ -197,18 +203,14 @@ public class GigaChestMenu extends AbstractContainerMenu {
     int previousTab = this.selectedTab;
     GigaChestTabs.rebuildDisplayItems(player);
 
+    this.depositBundleContents(inventory);
+
     for (int inventorySlot = 9; inventorySlot < Inventory.INVENTORY_SIZE; ++inventorySlot) {
       ItemStack stack = inventory.getItem(inventorySlot);
-      if (stack.isEmpty()) continue;
+      if (stack.isEmpty() || stack.has(DataComponents.BUNDLE_CONTENTS)) continue;
 
       int preferredTab = GigaChestTabs.findTabIndex(stack);
-      this.tabContainer.setTab(preferredTab);
-      this.insertIntoChest(stack);
-
-      for (int offset = 1; offset < GigaChestTabs.TABS.size() && !stack.isEmpty(); ++offset) {
-        this.tabContainer.setTab((preferredTab + offset) % GigaChestTabs.TABS.size());
-        this.insertIntoChest(stack);
-      }
+      this.insertIntoAllTabs(stack, preferredTab);
 
       if (stack.isEmpty()) {
         inventory.setItem(inventorySlot, ItemStack.EMPTY);
@@ -217,6 +219,35 @@ public class GigaChestMenu extends AbstractContainerMenu {
 
     this.setSelectedTab(previousTab);
     inventory.setChanged();
+  }
+
+  private void depositBundleContents(Inventory inventory) {
+    for (int inventorySlot = 9; inventorySlot < Inventory.INVENTORY_SIZE; ++inventorySlot) {
+      ItemStack bundle = inventory.getItem(inventorySlot);
+      BundleContents contents = bundle.get(DataComponents.BUNDLE_CONTENTS);
+      if (contents == null || contents.isEmpty()) continue;
+
+      List<ItemStack> remainingItems = new ArrayList<>();
+      for (ItemStack containedItem : contents.itemCopies().toList()) {
+        this.insertIntoAllTabs(containedItem, GigaChestTabs.findTabIndex(containedItem));
+        if (!containedItem.isEmpty()) remainingItems.add(containedItem);
+      }
+
+      BundleContents remainingContents = remainingItems.isEmpty()
+        ? BundleContents.EMPTY
+        : new BundleContents(remainingItems.stream().map(ItemStackTemplate::fromNonEmptyStack).toList());
+      bundle.set(DataComponents.BUNDLE_CONTENTS, remainingContents);
+    }
+  }
+
+  private void insertIntoAllTabs(ItemStack stack, int preferredTab) {
+    this.tabContainer.setTab(preferredTab);
+    this.insertIntoChest(stack);
+
+    for (int offset = 1; offset < GigaChestTabs.TABS.size() && !stack.isEmpty(); ++offset) {
+      this.tabContainer.setTab((preferredTab + offset) % GigaChestTabs.TABS.size());
+      this.insertIntoChest(stack);
+    }
   }
 
   public void setSelectedTab(int tabIndex) {

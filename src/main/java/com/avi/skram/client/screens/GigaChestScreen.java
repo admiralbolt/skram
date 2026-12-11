@@ -76,7 +76,7 @@ public class GigaChestScreen extends AbstractContainerScreen<GigaChestMenu> {
   protected void renderSlotContents(GuiGraphicsExtractor graphics, ItemStack itemStack, Slot slot, String itemCount) {
     int count = itemStack.getCount();
     int digits = String.valueOf(count).length();
-    if (slot.index >= GigaChestMenu.CHEST_SLOT_COUNT || digits < 4) {
+    if (slot.index >= GigaChestMenu.CHEST_SLOT_COUNT || digits < 3) {
       super.renderSlotContents(graphics, itemStack, slot, itemCount);
       return;
     }
@@ -96,7 +96,13 @@ public class GigaChestScreen extends AbstractContainerScreen<GigaChestMenu> {
     graphics.itemDecorations(countFont, itemStack, x, y, "");
 
     String amount = itemCount == null ? String.valueOf(count) : itemCount;
-    float scale = digits == 4 ? 0.65f : digits == 5 ? 0.5f : Math.min(0.45f, 16.0f / countFont.width(amount));
+    float scale = digits == 3
+      ? 0.8f
+      : digits == 4
+        ? 0.65f
+        : digits == 5
+          ? 0.5f
+          : Math.min(0.45f, 16.0f / countFont.width(amount));
     graphics.pose().pushMatrix();
     graphics.pose().translate(x + 17, y + 9);
     graphics.pose().scale(scale, scale);

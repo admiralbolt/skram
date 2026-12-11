@@ -24,7 +24,7 @@ public class SkillFishing extends Skill {
     Fishy fishy!
     
     Fishing additional loot is rolled from the Buried Treasure loot table.
-    You gain 550 XP per fish caught.
+    You gain 600 XP per fish caught.
     """;
 
   public static final int FISHING_SPEED_INDEX = 0;
@@ -80,7 +80,7 @@ public class SkillFishing extends Skill {
       player.level().addFreshEntity(entity);
     }
 
-    fishing.addXp(player, 550);
+    fishing.addXp(player, 600);
   }
 
   @Override
