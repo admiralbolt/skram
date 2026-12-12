@@ -10,9 +10,21 @@ TODO
 * Potion Belt
 
 
+* Fishing broken with neptunium rod?
+* Update perks to use ItemStackTemplates
+* Thievery buff?
+* Thievery should work on wandering traders.
+
+
 Maybe board:
 
 * Silk Road: Athletics/Sailing/Mercantile -- some kind of trade between villages quest thing?
+
+Version 1.1.2
+=============
+* Fix a bug where food could be made infinitely powerful through shift-clicking in furnace / crafting table menus.
+* Fixed a bug where fishing stopped working entirely with enchanted / too powerful rods.
+
 
 Version 1.1.1
 =============

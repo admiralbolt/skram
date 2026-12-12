@@ -17,6 +17,9 @@ public class FishingHookMixin {
   @Shadow
   protected int timeUntilLured;
 
+  @Shadow
+  protected int lureSpeed;
+
   // This took an eternity to figure out, but we need to shift by two here.
   // An assignment like this:
   //   someVar = someFunction()
@@ -36,6 +39,9 @@ public class FishingHookMixin {
     if (!fishing.enabledAbilities[SkillFishing.FISHING_SPEED_INDEX]) return;
 
     this.timeUntilLured = (int) ((double) this.timeUntilLured / (1 + fishing.getSpeedBonus()));
+    if ((this.timeUntilLured - this.lureSpeed) <= 0) {
+      this.timeUntilLured = this.lureSpeed + 10;
+    }
   }
 
 }
